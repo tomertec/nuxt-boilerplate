@@ -79,7 +79,7 @@ const quickActions = [
             <div class="flex items-center gap-3">
               <div
                 class="size-8 rounded-lg flex items-center justify-center shrink-0"
-                style="background: var(--accent-muted); border: 1px solid rgba(229, 169, 62, 0.12);"
+                style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
               >
                 <UIcon :name="action.icon" class="size-4" style="color: var(--accent);" />
               </div>

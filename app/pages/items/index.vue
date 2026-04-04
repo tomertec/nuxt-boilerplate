@@ -56,7 +56,7 @@ async function handleCreate() {
         <div class="empty-illustration empty-float mb-4">
           <div
             class="size-16 rounded-2xl flex items-center justify-center"
-            style="background: var(--accent-muted); border: 1px solid rgba(229, 169, 62, 0.12);"
+            style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
           >
             <UIcon name="i-lucide-box" class="size-7" style="color: var(--accent);" />
           </div>

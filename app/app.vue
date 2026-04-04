@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { items, fetchAll: fetchItems } = useItems()
-const { load: loadTheme } = useTheme()
+const { load: loadTheme, themeConfig } = useTheme()
 
 const sidebarCollapsed = useState('sidebar-collapsed', () => false)
 const colorMode = useColorMode()
@@ -9,6 +9,15 @@ const colorMode = useColorMode()
 function toggleTheme() {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
 }
+
+// Re-apply accent colors when dark/light mode changes (glow opacity differs)
+watch(() => colorMode.value, () => {
+  // Small delay to let the class toggle happen first
+  nextTick(() => {
+    const { load } = useTheme()
+    load()
+  })
+})
 
 function isActive(to: string) {
   if (to === '/') return route.path === '/'
@@ -49,7 +58,7 @@ const navLinks = [
           <template v-if="!sidebarCollapsed">
             <div
               class="size-7 rounded-lg flex items-center justify-center relative shrink-0"
-              style="background: linear-gradient(135deg, rgba(229, 169, 62, 0.18) 0%, rgba(229, 169, 62, 0.06) 100%); border: 1px solid rgba(229, 169, 62, 0.15);"
+              style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
             >
               <UIcon name="i-lucide-layers" class="size-3.5" style="color: var(--accent);" />
             </div>

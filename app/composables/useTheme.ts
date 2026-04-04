@@ -18,6 +18,32 @@ const TAILWIND_COLORS = [
 
 const NEUTRAL_COLORS = ['slate', 'gray', 'zinc', 'neutral', 'stone']
 
+// Tailwind color palette (500 shade for accent, 600 for hover)
+const COLOR_VALUES: Record<string, { base: string; hover: string }> = {
+  red: { base: '#ef4444', hover: '#dc2626' },
+  orange: { base: '#f97316', hover: '#ea580c' },
+  amber: { base: '#f59e0b', hover: '#d97706' },
+  yellow: { base: '#eab308', hover: '#ca8a04' },
+  lime: { base: '#84cc16', hover: '#65a30d' },
+  green: { base: '#22c55e', hover: '#16a34a' },
+  emerald: { base: '#10b981', hover: '#059669' },
+  teal: { base: '#14b8a6', hover: '#0d9488' },
+  cyan: { base: '#06b6d4', hover: '#0891b2' },
+  sky: { base: '#0ea5e9', hover: '#0284c7' },
+  blue: { base: '#3b82f6', hover: '#2563eb' },
+  indigo: { base: '#6366f1', hover: '#4f46e5' },
+  violet: { base: '#8b5cf6', hover: '#7c3aed' },
+  purple: { base: '#a855f7', hover: '#9333ea' },
+  fuchsia: { base: '#d946ef', hover: '#c026d3' },
+  pink: { base: '#ec4899', hover: '#db2777' },
+  rose: { base: '#f43f5e', hover: '#e11d48' },
+}
+
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const n = parseInt(hex.slice(1), 16)
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }
+}
+
 export function useTheme() {
   const { loadFont, buildFontStack } = useGoogleFonts()
 
@@ -45,6 +71,22 @@ export function useTheme() {
     if (appConfig.ui?.colors) {
       appConfig.ui.colors.primary = config.primaryColor
       appConfig.ui.colors.neutral = config.neutralColor
+    }
+
+    // Update --accent CSS variables to match primary color
+    if (import.meta.client) {
+      const root = document.documentElement
+      const colorVal = COLOR_VALUES[config.primaryColor]
+      if (colorVal) {
+        const { r, g, b } = hexToRgb(colorVal.base)
+        const isDark = document.documentElement.classList.contains('dark')
+
+        root.style.setProperty('--accent', colorVal.base)
+        root.style.setProperty('--accent-hover', colorVal.hover)
+        root.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.15 : 0.12})`)
+        root.style.setProperty('--accent-muted', `rgba(${r}, ${g}, ${b}, 0.08)`)
+        root.style.setProperty('--accent-gradient', `linear-gradient(135deg, ${colorVal.base} 0%, ${colorVal.hover} 100%)`)
+      }
     }
 
     // Apply typography
