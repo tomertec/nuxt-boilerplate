@@ -4,12 +4,16 @@ const { items, fetchAll: fetchItems } = useItems()
 const { load: loadTheme, themeConfig } = useTheme()
 
 const sidebarCollapsed = useState('sidebar-collapsed', () => false)
+const sidebarMobileOpen = ref(false)
 const colorMode = useColorMode()
 const showSearch = ref(false)
 
 function toggleTheme() {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
 }
+
+// Close mobile sidebar on route change
+watch(() => route.path, () => { sidebarMobileOpen.value = false })
 
 // Re-apply accent colors when dark/light mode changes (glow opacity differs)
 watch(() => colorMode.value, () => {
@@ -47,9 +51,10 @@ const navLinks = [
     <div class="flex h-screen overflow-hidden" style="background: var(--surface-base);">
       <!-- Sidebar -->
       <aside
-        class="shrink-0 flex flex-col relative h-full overflow-hidden transition-all duration-300"
+        class="shrink-0 flex flex-col relative h-full overflow-hidden transition-all duration-300 max-md:fixed max-md:z-50 max-md:h-full max-md:transition-transform max-md:duration-300"
+        :class="{ 'max-md:-translate-x-full': !sidebarMobileOpen, 'max-md:translate-x-0': sidebarMobileOpen }"
         :style="{
-          width: sidebarCollapsed ? '56px' : '200px',
+          width: sidebarCollapsed && !sidebarMobileOpen ? '56px' : '200px',
           background: 'var(--sidebar-bg)',
           borderRight: '1px solid var(--border-subtle)',
         }"
@@ -155,8 +160,24 @@ const navLinks = [
         </div>
       </aside>
 
+      <!-- Mobile backdrop -->
+      <div
+        v-if="sidebarMobileOpen"
+        class="fixed inset-0 z-40 bg-black/50 md:hidden"
+        @click="sidebarMobileOpen = false"
+      />
+
       <!-- Main content -->
       <main class="flex-1 min-w-0 h-full overflow-y-auto" style="background: var(--surface-base);">
+        <!-- Mobile header -->
+        <div class="md:hidden flex items-center gap-3 h-12 px-4 shrink-0" style="border-bottom: 1px solid var(--border-subtle);">
+          <button class="size-8 flex items-center justify-center rounded-lg focus-ring press-scale" @click="sidebarMobileOpen = true">
+            <UIcon name="i-lucide-menu" class="size-5" style="color: var(--text-secondary);" />
+          </button>
+          <span class="text-[13px] font-semibold" style="color: var(--text-primary); font-family: var(--font-display);">
+            Nuxt Boilerplate
+          </span>
+        </div>
         <NuxtPage />
       </main>
     </div>
