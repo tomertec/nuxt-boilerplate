@@ -1,0 +1,91 @@
+<script setup lang="ts">
+const { items, fetchAll, create } = useItems()
+const toast = useToast()
+
+const search = ref('')
+const showCreate = ref(false)
+const newItem = ref({ title: '', description: '' })
+const creating = ref(false)
+
+const filteredItems = computed(() => {
+  if (!search.value) return items.value
+  const q = search.value.toLowerCase()
+  return items.value.filter(i =>
+    i.title.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)
+  )
+})
+
+onMounted(() => fetchAll())
+
+async function handleCreate() {
+  if (!newItem.value.title.trim()) return
+  creating.value = true
+  try {
+    await create(newItem.value)
+    showCreate.value = false
+    newItem.value = { title: '', description: '' }
+    toast.add({ title: 'Item created', color: 'success' })
+  } finally {
+    creating.value = false
+  }
+}
+</script>
+
+<template>
+  <div>
+    <PageHeader title="Items">
+      <span class="font-mono text-[11px] text-meta">{{ items.length }}</span>
+      <UButton label="New Item" icon="i-lucide-plus" size="sm" @click="showCreate = true" />
+    </PageHeader>
+
+    <div class="px-6 py-5 space-y-4">
+      <!-- Search -->
+      <input
+        v-model="search"
+        class="field-search"
+        placeholder="Search items..."
+      />
+
+      <!-- Grid -->
+      <div v-if="filteredItems.length" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <ItemCard v-for="item in filteredItems" :key="item.id" :item="item" />
+      </div>
+
+      <!-- Empty state -->
+      <div v-else class="flex flex-col items-center justify-center py-16">
+        <div class="empty-illustration empty-float mb-4">
+          <div
+            class="size-16 rounded-2xl flex items-center justify-center"
+            style="background: var(--accent-muted); border: 1px solid rgba(229, 169, 62, 0.12);"
+          >
+            <UIcon name="i-lucide-box" class="size-7" style="color: var(--accent);" />
+          </div>
+        </div>
+        <h3 class="text-[14px] font-medium mb-1" style="color: var(--text-primary);">No items yet</h3>
+        <p class="text-[12px] text-label mb-4">Create your first item to get started.</p>
+        <UButton label="Create Item" icon="i-lucide-plus" size="sm" @click="showCreate = true" />
+      </div>
+    </div>
+
+    <!-- Create Modal -->
+    <UModal v-model:open="showCreate">
+      <template #content>
+        <div class="p-6 space-y-4">
+          <h2 class="text-section-title">New Item</h2>
+          <div class="field-group">
+            <label class="field-label">Title</label>
+            <input v-model="newItem.title" class="field-input" placeholder="Item title..." />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Description</label>
+            <textarea v-model="newItem.description" class="field-textarea" placeholder="Optional description..." rows="3" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <UButton label="Cancel" variant="ghost" @click="showCreate = false" />
+            <UButton label="Create" :loading="creating" @click="handleCreate" />
+          </div>
+        </div>
+      </template>
+    </UModal>
+  </div>
+</template>
