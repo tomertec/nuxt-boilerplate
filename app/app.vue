@@ -5,6 +5,7 @@ const { load: loadTheme, themeConfig } = useTheme()
 
 const sidebarCollapsed = useState('sidebar-collapsed', () => false)
 const colorMode = useColorMode()
+const showSearch = ref(false)
 
 function toggleTheme() {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
@@ -117,6 +118,25 @@ const navLinks = [
           </NuxtLink>
         </nav>
 
+        <!-- Search shortcut -->
+        <div :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'">
+          <button
+            class="w-full flex items-center rounded-lg transition-all duration-150 focus-ring cursor-pointer press-scale"
+            :class="sidebarCollapsed ? 'justify-center px-0 py-2' : 'gap-2 px-3 py-2'"
+            style="color: var(--text-disabled); background: var(--input-bg); border: 1px solid var(--border-subtle);"
+            :title="sidebarCollapsed ? 'Search (⌘K)' : undefined"
+            @mouseenter="($event.currentTarget as HTMLElement).style.borderColor = 'var(--border-default)'"
+            @mouseleave="($event.currentTarget as HTMLElement).style.borderColor = 'var(--border-subtle)'"
+            @click="showSearch = true"
+          >
+            <UIcon name="i-lucide-search" class="size-3.5" />
+            <template v-if="!sidebarCollapsed">
+              <span class="text-[12px] flex-1 text-left" style="font-family: var(--font-sans);">Search</span>
+              <kbd class="text-[9px] font-mono px-1.5 py-0.5 rounded" style="background: var(--badge-subtle-bg); color: var(--text-disabled);">⌘K</kbd>
+            </template>
+          </button>
+        </div>
+
         <!-- Theme toggle -->
         <div :class="sidebarCollapsed ? 'px-1.5 pb-2.5' : 'px-2.5 pb-2.5'">
           <ClientOnly>
@@ -140,6 +160,7 @@ const navLinks = [
         <NuxtPage />
       </main>
     </div>
+    <GlobalSearch v-model:open="showSearch" />
   </UApp>
 </template>
 
