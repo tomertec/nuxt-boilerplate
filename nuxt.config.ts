@@ -1,0 +1,27 @@
+export default defineNuxtConfig({
+  modules: ['@nuxt/ui'],
+  devtools: { enabled: true },
+  future: { compatibilityVersion: 4 },
+  css: ['~/assets/css/main.css'],
+  compatibilityDate: '2025-01-15',
+  app: {
+    head: {
+      title: 'Nuxt Boilerplate',
+      htmlAttrs: { lang: 'en' },
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      ],
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap' },
+        { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.0.3/index.css' },
+        { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.0.3/index.css' },
+      ],
+    },
+    pageTransition: { name: 'page', mode: 'out-in' },
+  },
+  colorMode: {
+    preference: 'light',
+  },
+})

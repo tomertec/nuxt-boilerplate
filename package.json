@@ -1,0 +1,23 @@
+{
+  "name": "nuxt-boilerplate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^3",
+    "@vue-flow/controls": "^1.1",
+    "@vue-flow/core": "^1.41",
+    "@vue-flow/minimap": "^1.5",
+    "nuxt": "^3.16"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "^1.2",
+    "typescript": "^5.7"
+  }
+}
