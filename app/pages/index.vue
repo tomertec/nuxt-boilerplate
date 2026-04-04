@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { items, fetchAll } = useItems()
 
+const loading = ref(true)
+
 // Animated counter
 const animatedItemCount = ref(0)
 
@@ -19,7 +21,9 @@ function animateCounter(target: number) {
 }
 
 onMounted(async () => {
+  loading.value = true
   await fetchAll()
+  loading.value = false
   nextTick(() => animateCounter(items.value.length))
 })
 
@@ -41,8 +45,19 @@ const quickActions = [
     <PageHeader title="Dashboard" />
 
     <div class="px-6 py-5 stagger-section space-y-5">
+      <!-- Skeleton stat cards -->
+      <div v-if="loading" class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div v-for="n in 4" :key="n" class="rounded-xl p-5 bg-card animate-pulse">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="size-4 rounded skeleton-shine" />
+            <div class="h-3 w-16 rounded skeleton-shine" />
+          </div>
+          <div class="h-10 w-12 rounded skeleton-shine" />
+        </div>
+      </div>
+
       <!-- Stat cards -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div v-else class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <NuxtLink
           v-for="item in statItems"
           :key="item.to"

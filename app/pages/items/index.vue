@@ -6,6 +6,7 @@ const search = ref('')
 const showCreate = ref(false)
 const newItem = ref({ title: '', description: '' })
 const creating = ref(false)
+const loading = ref(true)
 
 const filteredItems = computed(() => {
   if (!search.value) return items.value
@@ -15,7 +16,10 @@ const filteredItems = computed(() => {
   )
 })
 
-onMounted(() => fetchAll())
+onMounted(async () => {
+  await fetchAll()
+  loading.value = false
+})
 
 async function handleCreate() {
   if (!newItem.value.title.trim()) return
@@ -46,6 +50,12 @@ async function handleCreate() {
         placeholder="Search items..."
       />
 
+      <!-- Loading skeletons -->
+      <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <SkeletonCard v-for="n in 6" :key="n" />
+      </div>
+
+      <template v-else>
       <!-- Grid -->
       <div v-if="filteredItems.length" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         <ItemCard v-for="item in filteredItems" :key="item.id" :item="item" />
@@ -65,6 +75,7 @@ async function handleCreate() {
         <p class="text-[12px] text-label mb-4">Create your first item to get started.</p>
         <UButton label="Create Item" icon="i-lucide-plus" size="sm" @click="showCreate = true" />
       </div>
+      </template>
     </div>
 
     <!-- Create Modal -->
