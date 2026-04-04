@@ -8,6 +8,27 @@ const newItem = ref({ title: '', description: '' })
 const creating = ref(false)
 const loading = ref(true)
 
+function exportItems(format: 'json' | 'csv') {
+  window.open(`/api/items/export?format=${format}`, '_blank')
+}
+
+const fileInput = ref<HTMLInputElement | null>(null)
+
+async function importItems(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  try {
+    const text = await file.text()
+    const data = JSON.parse(text)
+    const result = await $fetch<{ added: number }>('/api/items/import', { method: 'POST', body: data })
+    await fetchAll()
+    toast.add({ title: `${result.added} items imported`, color: 'success' })
+  } catch {
+    toast.add({ title: 'Import failed', description: 'Invalid JSON file', color: 'error' })
+  }
+  if (fileInput.value) fileInput.value.value = ''
+}
+
 const filteredItems = computed(() => {
   if (!search.value) return items.value
   const q = search.value.toLowerCase()
@@ -39,6 +60,10 @@ async function handleCreate() {
   <div>
     <PageHeader title="Items">
       <span class="font-mono text-[11px] text-meta">{{ items.length }}</span>
+      <UButton label="Export JSON" icon="i-lucide-download" size="sm" variant="ghost" @click="exportItems('json')" />
+      <UButton label="Export CSV" icon="i-lucide-file-spreadsheet" size="sm" variant="ghost" @click="exportItems('csv')" />
+      <UButton label="Import" icon="i-lucide-upload" size="sm" variant="ghost" @click="fileInput?.click()" />
+      <input ref="fileInput" type="file" accept=".json" class="hidden" @change="importItems" />
       <UButton label="New Item" icon="i-lucide-plus" size="sm" @click="showCreate = true" />
     </PageHeader>
 
