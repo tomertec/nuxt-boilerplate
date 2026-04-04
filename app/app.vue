@@ -1,0 +1,144 @@
+<script setup lang="ts">
+const route = useRoute()
+const { items, fetchAll: fetchItems } = useItems()
+const { load: loadTheme } = useTheme()
+
+const sidebarCollapsed = useState('sidebar-collapsed', () => false)
+const colorMode = useColorMode()
+
+function toggleTheme() {
+  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
+}
+
+function isActive(to: string) {
+  if (to === '/') return route.path === '/'
+  return route.path.startsWith(to)
+}
+
+function badgeFor(to: string) {
+  if (to === '/items') return items.value.length || null
+  return null
+}
+
+onMounted(async () => {
+  await Promise.all([fetchItems(), loadTheme()])
+})
+
+const navLinks = [
+  { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/' },
+  { label: 'Items', icon: 'i-lucide-box', to: '/items' },
+  { label: 'Graph', icon: 'i-lucide-workflow', to: '/graph' },
+  { label: 'Settings', icon: 'i-lucide-settings', to: '/settings' },
+]
+</script>
+
+<template>
+  <UApp>
+    <div class="flex h-screen overflow-hidden" style="background: var(--surface-base);">
+      <!-- Sidebar -->
+      <aside
+        class="shrink-0 flex flex-col relative h-full overflow-hidden transition-all duration-300"
+        :style="{
+          width: sidebarCollapsed ? '56px' : '200px',
+          background: 'var(--sidebar-bg)',
+          borderRight: '1px solid var(--border-subtle)',
+        }"
+      >
+        <!-- Brand -->
+        <div class="h-[56px] flex items-center gap-2.5 relative" :class="sidebarCollapsed ? 'justify-center px-2' : 'px-4'">
+          <template v-if="!sidebarCollapsed">
+            <div
+              class="size-7 rounded-lg flex items-center justify-center relative shrink-0"
+              style="background: linear-gradient(135deg, rgba(229, 169, 62, 0.18) 0%, rgba(229, 169, 62, 0.06) 100%); border: 1px solid rgba(229, 169, 62, 0.15);"
+            >
+              <UIcon name="i-lucide-layers" class="size-3.5" style="color: var(--accent);" />
+            </div>
+            <div class="flex-1 flex flex-col min-w-0">
+              <span class="text-[12px] font-semibold tracking-tight" style="color: var(--text-primary); font-family: var(--font-display);">
+                Nuxt Boilerplate
+              </span>
+            </div>
+          </template>
+          <button
+            class="hidden md:flex size-7 items-center justify-center rounded-lg transition-all duration-150 focus-ring press-scale shrink-0"
+            style="color: var(--text-tertiary);"
+            :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+            @mouseenter="($event.currentTarget as HTMLElement).style.background = 'var(--surface-hover)'"
+            @mouseleave="($event.currentTarget as HTMLElement).style.background = 'transparent'"
+            @click="sidebarCollapsed = !sidebarCollapsed"
+          >
+            <UIcon :name="sidebarCollapsed ? 'i-lucide-panel-left-open' : 'i-lucide-panel-left-close'" class="size-4" />
+          </button>
+        </div>
+
+        <!-- Nav -->
+        <nav class="flex-1 pt-1 space-y-0.5 overflow-y-auto" :class="sidebarCollapsed ? 'px-1.5' : 'px-2.5'">
+          <NuxtLink
+            v-for="link in navLinks"
+            :key="link.to"
+            :to="link.to"
+            class="nav-item group flex items-center rounded-lg text-[13px] transition-all duration-150 relative focus-ring"
+            :class="[
+              sidebarCollapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-3 py-[7px]',
+              { 'nav-item--active': isActive(link.to) }
+            ]"
+            :style="{
+              color: isActive(link.to) ? 'var(--text-primary)' : 'var(--text-tertiary)',
+              fontWeight: isActive(link.to) ? '500' : '400',
+              background: isActive(link.to) ? 'var(--accent-muted)' : undefined,
+            }"
+            :title="sidebarCollapsed ? link.label : undefined"
+          >
+            <div
+              v-if="isActive(link.to)"
+              class="absolute left-0 top-1/2 -translate-y-1/2 w-[2.5px] h-4 rounded-r-full"
+              style="background: var(--accent); box-shadow: 0 0 10px var(--accent-glow);"
+            />
+            <UIcon :name="link.icon" class="size-[15px] shrink-0 transition-colors duration-150" :style="{ color: isActive(link.to) ? 'var(--accent)' : undefined }" />
+            <template v-if="!sidebarCollapsed">
+              <span class="flex-1" style="font-family: var(--font-sans);">{{ link.label }}</span>
+              <span
+                v-if="badgeFor(link.to)"
+                class="font-mono text-[10px] tabular-nums transition-colors duration-150"
+                :style="{ color: isActive(link.to) ? 'var(--accent)' : 'var(--text-disabled)' }"
+              >
+                {{ badgeFor(link.to) }}
+              </span>
+            </template>
+          </NuxtLink>
+        </nav>
+
+        <!-- Theme toggle -->
+        <div :class="sidebarCollapsed ? 'px-1.5 pb-2.5' : 'px-2.5 pb-2.5'">
+          <ClientOnly>
+            <button
+              class="w-full flex items-center rounded-lg transition-all duration-150 focus-ring press-scale"
+              :class="sidebarCollapsed ? 'justify-center px-0 py-2' : 'gap-2 px-3 py-2'"
+              style="color: var(--text-tertiary);"
+              @click="toggleTheme"
+            >
+              <UIcon :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-4" />
+              <span v-if="!sidebarCollapsed" class="text-[12px]" style="font-family: var(--font-sans);">
+                {{ colorMode.value === 'dark' ? 'Light mode' : 'Dark mode' }}
+              </span>
+            </button>
+          </ClientOnly>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="flex-1 min-w-0 h-full overflow-y-auto" style="background: var(--surface-base);">
+        <NuxtPage />
+      </main>
+    </div>
+  </UApp>
+</template>
+
+<style scoped>
+.nav-item {
+  transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover {
+  background: var(--surface-hover);
+}
+</style>
