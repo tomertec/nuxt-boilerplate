@@ -1,4 +1,10 @@
 {
-  "primaryColor": "teal",
-  "neutralColor": "zinc"
+  "primaryColor": "blue",
+  "neutralColor": "zinc",
+  "typography": {
+    "sansFont": "",
+    "serifFont": "",
+    "monoFont": "",
+    "tracking": 0
+  }
 }

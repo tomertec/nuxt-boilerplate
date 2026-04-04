@@ -6,9 +6,23 @@ export interface Item {
   createdAt: string
 }
 
+export interface FontOption {
+  name: string
+  category: 'sans-serif' | 'serif' | 'monospace'
+  variable?: boolean
+}
+
+export interface TypographyConfig {
+  sansFont: string
+  serifFont: string
+  monoFont: string
+  tracking: number
+}
+
 export interface ThemeConfig {
   primaryColor: string
   neutralColor: string
+  typography: TypographyConfig
 }
 
 export interface GraphNode {

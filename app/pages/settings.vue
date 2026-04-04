@@ -1,5 +1,9 @@
 <script setup lang="ts">
-const { themeConfig, load, save, setPrimary, setNeutral } = useTheme()
+const {
+  themeConfig, load, save,
+  setPrimary, setNeutral,
+  setSansFont, setSerifFont, setMonoFont, setTracking,
+} = useTheme()
 const toast = useToast()
 const saving = ref(false)
 
@@ -44,6 +48,88 @@ async function handleSave() {
           @update:primary="setPrimary"
           @update:neutral="setNeutral"
         />
+      </div>
+
+      <!-- Typography section -->
+      <div class="rounded-xl p-5 bg-card">
+        <h2 class="text-section-title mb-1 flex items-center gap-2">
+          <UIcon name="i-lucide-type" class="size-4" style="color: var(--accent);" />
+          Typography
+        </h2>
+        <p class="text-[11px] text-meta mb-5 flex items-center gap-1.5">
+          <UIcon name="i-lucide-info" class="size-3" />
+          Custom fonts are loaded from Google Fonts. Leave empty to use defaults.
+        </p>
+
+        <!-- Font Family -->
+        <div class="mb-5">
+          <div
+            class="text-[10px] font-semibold uppercase tracking-wider mb-3 flex items-center gap-1.5"
+            style="color: var(--text-tertiary);"
+          >
+            <UIcon name="i-lucide-chevron-down" class="size-3" />
+            Font Family
+          </div>
+
+          <div class="space-y-3">
+            <FontPicker
+              :model-value="themeConfig.typography.sansFont"
+              category="sans-serif"
+              label="Sans-Serif"
+              @update:model-value="setSansFont"
+            />
+            <FontPicker
+              :model-value="themeConfig.typography.serifFont"
+              category="serif"
+              label="Serif"
+              @update:model-value="setSerifFont"
+            />
+            <FontPicker
+              :model-value="themeConfig.typography.monoFont"
+              category="monospace"
+              label="Mono"
+              @update:model-value="setMonoFont"
+            />
+          </div>
+        </div>
+
+        <!-- Letter Spacing -->
+        <div>
+          <div
+            class="text-[10px] font-semibold uppercase tracking-wider mb-3 flex items-center gap-1.5"
+            style="color: var(--text-tertiary);"
+          >
+            <UIcon name="i-lucide-chevron-down" class="size-3" />
+            Letter Spacing
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="field-label shrink-0 w-16">Tracking</label>
+            <input
+              type="range"
+              :value="themeConfig.typography.tracking"
+              min="-0.05"
+              max="0.1"
+              step="0.005"
+              class="flex-1 h-1.5 rounded-full appearance-none cursor-pointer"
+              style="background: var(--border-default); accent-color: var(--accent, #14b8a6);"
+              @input="setTracking(Number(($event.target as HTMLInputElement).value))"
+            />
+            <div class="flex items-center gap-1 shrink-0">
+              <input
+                :value="themeConfig.typography.tracking"
+                type="number"
+                min="-0.05"
+                max="0.1"
+                step="0.005"
+                class="w-16 text-center text-[12px] font-mono py-1 px-2 rounded-lg"
+                style="background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--text-primary);"
+                @input="setTracking(Number(($event.target as HTMLInputElement).value))"
+              />
+              <span class="text-[11px] font-mono" style="color: var(--text-disabled);">em</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- App info -->
