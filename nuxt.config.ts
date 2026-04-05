@@ -4,14 +4,14 @@ export default defineNuxtConfig({
   future: { compatibilityVersion: 4 },
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-01-15',
+  runtimeConfig: {
+    session: {
+      password: process.env.NUXT_SESSION_PASSWORD || 'at-least-32-characters-long-secret-for-dev-only!!',
+    },
+  },
   nitro: {
     experimental: {
       websocket: true,
-    },
-    runtimeConfig: {
-      session: {
-        password: process.env.NUXT_SESSION_PASSWORD || 'at-least-32-characters-long-secret-for-dev-only!!',
-      },
     },
   },
   app: {
