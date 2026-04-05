@@ -14,6 +14,7 @@ const demos = [
   { to: '/demo/upload', label: 'File Upload', description: 'Drag-and-drop upload with file listing', icon: 'i-lucide-upload-cloud' },
   { to: '/demo/seo', label: 'SEO Meta', description: 'Dynamic page meta with OG tag preview', icon: 'i-lucide-search-check' },
   { to: '/demo/notifications', label: 'Notifications', description: 'Bell icon with notification center', icon: 'i-lucide-bell-ring' },
+  { to: '/demo/sse', label: 'Server-Sent Events', description: 'Live server event stream', icon: 'i-lucide-radio-tower' },
 ]
 </script>
 
