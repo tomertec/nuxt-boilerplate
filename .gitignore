@@ -6,3 +6,6 @@ dist
 *.log
 bun.lockb
 data/uploads/
+data/sqlite.db
+data/sqlite.db-wal
+data/sqlite.db-shm

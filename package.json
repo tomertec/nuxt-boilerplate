@@ -7,21 +7,30 @@
     "build": "nuxt build",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@nuxt/ui": "^3",
+    "@nuxtjs/i18n": "^10.2.4",
     "@vue-flow/controls": "^1.1",
     "@vue-flow/core": "^1.41",
     "@vue-flow/minimap": "^1.5",
+    "better-sqlite3": "^12.8.0",
     "chart.js": "^4.5.1",
+    "drizzle-orm": "^0.45.2",
     "marked": "^17.0.5",
     "nuxt": "^3.16",
     "vue-chartjs": "^5.3.3",
+    "vuedraggable": "^4.1.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2",
+    "@types/better-sqlite3": "^7.6.13",
+    "drizzle-kit": "^0.31.10",
     "typescript": "^5.7"
   }
 }
