@@ -1,3 +1,5 @@
+import { loginSchema } from '~~/shared/schemas/auth'
+
 interface User {
   id: string
   name: string
@@ -6,11 +8,17 @@ interface User {
 }
 
 export default defineEventHandler(async (event) => {
-  const { email, password } = await readBody<{ email: string; password: string }>(event)
+  const body = await readBody(event)
+  const parsed = loginSchema.safeParse(body)
 
-  if (!email || !password) {
-    throw createError({ statusCode: 400, statusMessage: 'Email and password are required' })
+  if (!parsed.success) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: parsed.error.issues.map(i => i.message).join(', '),
+    })
   }
+
+  const { email, password } = parsed.data
 
   const users = await readDb<User[]>('users.json')
   const user = users.find(u => u.email === email && u.password === password)

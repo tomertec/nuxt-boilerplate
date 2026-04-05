@@ -1,3 +1,5 @@
+import { registerSchema } from '~~/shared/schemas/auth'
+
 interface User {
   id: string
   name: string
@@ -6,11 +8,17 @@ interface User {
 }
 
 export default defineEventHandler(async (event) => {
-  const { name, email, password } = await readBody<{ name: string; email: string; password: string }>(event)
+  const body = await readBody(event)
+  const parsed = registerSchema.safeParse(body)
 
-  if (!name || !email || !password) {
-    throw createError({ statusCode: 400, statusMessage: 'All fields are required' })
+  if (!parsed.success) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: parsed.error.issues.map(i => i.message).join(', '),
+    })
   }
+
+  const { name, email, password } = parsed.data
 
   const users = await readDb<User[]>('users.json')
 
