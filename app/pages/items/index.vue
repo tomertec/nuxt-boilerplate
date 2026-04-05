@@ -79,6 +79,9 @@ async function handleCreate() {
   <div>
     <PageHeader title="Items">
       <span class="font-mono text-[11px] text-meta">{{ items.length }}</span>
+      <NuxtLink to="/items/kanban">
+        <UButton label="Kanban" icon="i-lucide-columns-3" size="sm" variant="ghost" />
+      </NuxtLink>
       <NuxtLink to="/items/table">
         <UButton label="Table View" icon="i-lucide-table-2" size="sm" variant="ghost" />
       </NuxtLink>
