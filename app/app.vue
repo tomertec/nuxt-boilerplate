@@ -115,19 +115,21 @@ const navLinks = computed(() => {
       >
         <!-- Brand -->
         <div class="h-[56px] flex items-center gap-2.5 relative" :class="sidebarCollapsed ? 'justify-center px-2' : 'px-4'">
-          <template v-if="!sidebarCollapsed">
-            <div
-              class="size-7 rounded-lg flex items-center justify-center relative shrink-0"
-              style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
-            >
-              <UIcon name="i-lucide-layers" class="size-3.5" style="color: var(--accent);" />
+          <Transition name="sidebar-content">
+            <div v-if="!sidebarCollapsed" class="flex items-center gap-2.5 flex-1 min-w-0">
+              <div
+                class="size-7 rounded-lg flex items-center justify-center relative shrink-0"
+                style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
+              >
+                <UIcon name="i-lucide-layers" class="size-3.5" style="color: var(--accent);" />
+              </div>
+              <div class="flex-1 flex flex-col min-w-0">
+                <span class="text-[12px] font-semibold tracking-tight" style="color: var(--text-primary); font-family: var(--font-display);">
+                  Nuxt Boilerplate
+                </span>
+              </div>
             </div>
-            <div class="flex-1 flex flex-col min-w-0">
-              <span class="text-[12px] font-semibold tracking-tight" style="color: var(--text-primary); font-family: var(--font-display);">
-                Nuxt Boilerplate
-              </span>
-            </div>
-          </template>
+          </Transition>
           <button
             class="hidden md:flex size-7 items-center justify-center rounded-lg transition-all duration-150 focus-ring press-scale shrink-0"
             style="color: var(--text-tertiary);"
@@ -290,5 +292,22 @@ const navLinks = computed(() => {
 }
 .nav-item:hover {
   background: var(--surface-hover);
+}
+
+/* Sidebar content crossfade */
+.sidebar-content-enter-active {
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0.1s;
+}
+.sidebar-content-leave-active {
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.sidebar-content-enter-from {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+.sidebar-content-leave-to {
+  opacity: 0;
+  transform: translateX(-8px);
 }
 </style>
