@@ -8,6 +8,11 @@ export default defineNuxtConfig({
     experimental: {
       websocket: true,
     },
+    runtimeConfig: {
+      session: {
+        password: process.env.NUXT_SESSION_PASSWORD || 'at-least-32-characters-long-secret-for-dev-only!!',
+      },
+    },
   },
   app: {
     head: {
