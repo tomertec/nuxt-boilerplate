@@ -98,7 +98,7 @@ const quickActions = [
       </div>
 
       <!-- Stat cards -->
-      <div v-else class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div v-else class="grid grid-cols-2 md:grid-cols-4 gap-3 ambient-glow overflow-hidden">
         <NuxtLink
           v-for="item in statItems"
           :key="item.label"
