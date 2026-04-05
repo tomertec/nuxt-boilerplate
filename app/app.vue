@@ -43,6 +43,7 @@ onMounted(async () => {
 const navLinks = [
   { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/' },
   { label: 'Items', icon: 'i-lucide-box', to: '/items' },
+  { label: 'Activity', icon: 'i-lucide-activity', to: '/activity' },
   { label: 'Graph', icon: 'i-lucide-workflow', to: '/graph' },
   { label: 'Demos', icon: 'i-lucide-flask-conical', to: '/demo' },
   { label: 'Settings', icon: 'i-lucide-settings', to: '/settings' },
