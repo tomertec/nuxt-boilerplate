@@ -1,3 +1,6 @@
+import { db, schema } from '~~/server/db'
+import { eq } from 'drizzle-orm'
+
 export default defineEventHandler(async (event) => {
   const { code } = getQuery(event)
   if (!code) throw createError({ statusCode: 400, statusMessage: 'Missing code' })
@@ -27,18 +30,20 @@ export default defineEventHandler(async (event) => {
   const primaryEmail = emails.find(e => e.primary)?.email || profile.email || `${profile.login}@github.com`
 
   // Find or create user
-  const users = await readDb<any[]>('users.json')
-  let user = users.find(u => u.email === primaryEmail)
+  const [existingUser] = await db.select().from(schema.users).where(eq(schema.users.email, primaryEmail))
+  let user = existingUser
+
   if (!user) {
-    user = {
+    const allUsers = await db.select({ id: schema.users.id }).from(schema.users)
+    const [created] = await db.insert(schema.users).values({
       id: crypto.randomUUID(),
       name: profile.name || profile.login,
       email: primaryEmail,
       password: 'oauth:github',
-      role: users.length === 0 ? 'admin' : 'editor',
-    }
-    users.push(user)
-    await writeDb('users.json', users)
+      role: allUsers.length === 0 ? 'admin' : 'editor',
+      createdAt: new Date().toISOString(),
+    }).returning()
+    user = created!
   }
 
   const session = await useSession(event, { password: (useRuntimeConfig() as any).session.password })

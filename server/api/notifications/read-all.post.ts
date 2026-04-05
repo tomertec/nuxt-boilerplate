@@ -1,10 +1,6 @@
-import type { Notification } from '~/types'
+import { db, schema } from '~~/server/db'
 
 export default defineEventHandler(async () => {
-  const notifications = await readDb<Notification[]>('notifications.json')
-  for (const n of notifications) {
-    n.read = true
-  }
-  await writeDb('notifications.json', notifications)
-  return { updated: notifications.length }
+  await db.update(schema.notifications).set({ read: true })
+  return { updated: true }
 })

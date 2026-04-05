@@ -1,4 +1,4 @@
-import type { Item } from '~/types'
+import { db, schema } from '~~/server/db'
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
@@ -8,28 +8,28 @@ export default defineEventHandler(async (event) => {
   const sortOrder = query.sortOrder === 'asc' ? 'asc' : 'desc'
   const search = ((query.search as string) || '').toLowerCase()
 
-  let items = await readDb<Item[]>('items.json')
+  let allItems = await db.select().from(schema.items)
 
   // Search filter
   if (search) {
-    items = items.filter(i =>
+    allItems = allItems.filter(i =>
       i.title.toLowerCase().includes(search) || i.description.toLowerCase().includes(search)
     )
   }
 
   // Sort
-  items.sort((a, b) => {
-    const aVal = a[sortBy as keyof Item] || ''
-    const bVal = b[sortBy as keyof Item] || ''
+  allItems.sort((a, b) => {
+    const aVal = a[sortBy as keyof typeof a] || ''
+    const bVal = b[sortBy as keyof typeof b] || ''
     const cmp = String(aVal).localeCompare(String(bVal))
     return sortOrder === 'asc' ? cmp : -cmp
   })
 
   // Paginate
-  const total = items.length
+  const total = allItems.length
   const totalPages = Math.ceil(total / perPage)
   const start = (page - 1) * perPage
-  const data = items.slice(start, start + perPage)
+  const data = allItems.slice(start, start + perPage)
 
   return { data, total, page, perPage, totalPages }
 })

@@ -1,4 +1,4 @@
-import type { Item } from '~/types'
+import { db, schema } from '~~/server/db'
 import { createItemSchema } from '~~/shared/schemas/item'
 
 export default defineEventHandler(async (event) => {
@@ -12,18 +12,14 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const items = await readDb<Item[]>('items.json')
-
-  const item: Item = {
+  const [item] = await db.insert(schema.items).values({
     id: crypto.randomUUID(),
     title: parsed.data.title,
     description: parsed.data.description,
     status: 'active',
     createdAt: new Date().toISOString(),
-  }
+  }).returning()
 
-  items.push(item)
-  await writeDb('items.json', items)
-  await logActivity({ action: 'item.created', subject: item.title })
+  await logActivity({ action: 'item.created', subject: item!.title })
   return item
 })

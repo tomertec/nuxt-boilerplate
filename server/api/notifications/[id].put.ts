@@ -1,15 +1,14 @@
-import type { Notification } from '~/types'
+import { db, schema } from '~~/server/db'
+import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
-  const notifications = await readDb<Notification[]>('notifications.json')
-  const notification = notifications.find(n => n.id === id)
+  const [notification] = await db.select().from(schema.notifications).where(eq(schema.notifications.id, id!))
 
   if (!notification) {
     throw createError({ statusCode: 404, statusMessage: 'Notification not found' })
   }
 
-  notification.read = true
-  await writeDb('notifications.json', notifications)
-  return notification
+  const [updated] = await db.update(schema.notifications).set({ read: true }).where(eq(schema.notifications.id, id!)).returning()
+  return updated
 })

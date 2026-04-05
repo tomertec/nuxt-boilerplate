@@ -1,6 +1,6 @@
-import type { Notification } from '~/types'
+import { db, schema } from '~~/server/db'
 
 export default defineEventHandler(async () => {
-  const notifications = await readDb<Notification[]>('notifications.json')
-  return notifications.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const all = await db.select().from(schema.notifications)
+  return all.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 })

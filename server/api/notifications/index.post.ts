@@ -1,19 +1,16 @@
-import type { Notification } from '~/types'
+import { db, schema } from '~~/server/db'
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<Partial<Notification>>(event)
-  const notifications = await readDb<Notification[]>('notifications.json')
+  const body = await readBody<{ title?: string; description?: string; type?: string }>(event)
 
-  const notification: Notification = {
+  const [notification] = await db.insert(schema.notifications).values({
     id: crypto.randomUUID(),
     title: body.title || 'Notification',
     description: body.description,
-    type: body.type || 'info',
+    type: (body.type as 'info' | 'success' | 'warning' | 'error') || 'info',
     read: false,
     createdAt: new Date().toISOString(),
-  }
+  }).returning()
 
-  notifications.push(notification)
-  await writeDb('notifications.json', notifications)
   return notification
 })

@@ -1,9 +1,9 @@
-import type { Item } from '~/types'
+import { db, schema } from '~~/server/db'
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
   const format = (query.format as string) || 'json'
-  const items = await readDb<Item[]>('items.json')
+  const items = await db.select().from(schema.items)
 
   if (format === 'csv') {
     const header = 'id,title,description,status,createdAt'

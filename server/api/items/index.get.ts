@@ -1,5 +1,5 @@
-import type { Item } from '~/types'
+import { db, schema } from '~~/server/db'
 
 export default defineEventHandler(async () => {
-  return await readDb<Item[]>('items.json')
+  return await db.select().from(schema.items)
 })

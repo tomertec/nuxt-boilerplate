@@ -1,4 +1,5 @@
-import type { Item } from '~/types'
+import { db, schema } from '~~/server/db'
+import { eq } from 'drizzle-orm'
 import { updateItemSchema } from '~~/shared/schemas/item'
 
 export default defineEventHandler(async (event) => {
@@ -13,15 +14,10 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  const items = await readDb<Item[]>('items.json')
-  const index = items.findIndex(i => i.id === id)
+  const [existing] = await db.select().from(schema.items).where(eq(schema.items.id, id!))
+  if (!existing) throw createError({ statusCode: 404, statusMessage: 'Item not found' })
 
-  if (index === -1) {
-    throw createError({ statusCode: 404, statusMessage: 'Item not found' })
-  }
-
-  items[index] = { ...items[index]!, ...parsed.data, id: items[index]!.id, createdAt: items[index]!.createdAt }
-  await writeDb('items.json', items)
-  await logActivity({ action: 'item.updated', subject: items[index]!.title })
-  return items[index]
+  const [updated] = await db.update(schema.items).set(parsed.data).where(eq(schema.items.id, id!)).returning()
+  await logActivity({ action: 'item.updated', subject: updated!.title })
+  return updated
 })

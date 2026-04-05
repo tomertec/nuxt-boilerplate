@@ -1,19 +1,20 @@
-import type { Item } from '~/types'
+import { db, schema } from '~~/server/db'
+import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<Item[]>(event)
+  const body = await readBody<any[]>(event)
 
   if (!Array.isArray(body)) {
     throw createError({ statusCode: 400, statusMessage: 'Expected an array of items' })
   }
 
-  const existing = await readDb<Item[]>('items.json')
+  const existing = await db.select({ id: schema.items.id }).from(schema.items)
   const existingIds = new Set(existing.map(i => i.id))
 
   let added = 0
   for (const item of body) {
     if (!existingIds.has(item.id)) {
-      existing.push({
+      await db.insert(schema.items).values({
         id: item.id || crypto.randomUUID(),
         title: item.title || 'Imported',
         description: item.description || '',
@@ -24,6 +25,6 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  await writeDb('items.json', existing)
-  return { added, total: existing.length }
+  const allItems = await db.select({ id: schema.items.id }).from(schema.items)
+  return { added, total: allItems.length }
 })

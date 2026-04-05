@@ -1,4 +1,5 @@
-interface User { id: string; name: string; email: string; password: string; role: string }
+import { db, schema } from '~~/server/db'
+import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const session = await requireRole(event, 'admin')
@@ -8,13 +9,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Cannot delete your own account' })
   }
 
-  const users = await readDb<User[]>('users.json')
-  const filtered = users.filter(u => u.id !== id)
-
-  if (filtered.length === users.length) {
+  const [existing] = await db.select().from(schema.users).where(eq(schema.users.id, id!))
+  if (!existing) {
     throw createError({ statusCode: 404, statusMessage: 'User not found' })
   }
 
-  await writeDb('users.json', filtered)
+  await db.delete(schema.users).where(eq(schema.users.id, id!))
   return { ok: true }
 })

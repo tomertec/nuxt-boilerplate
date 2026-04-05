@@ -1,9 +1,9 @@
-import type { Item } from '~/types'
+import { db, schema } from '~~/server/db'
+import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
-  const items = await readDb<Item[]>('items.json')
-  const item = items.find(i => i.id === id)
+  const [item] = await db.select().from(schema.items).where(eq(schema.items.id, id!))
 
   if (!item) {
     throw createError({ statusCode: 404, statusMessage: 'Item not found' })
