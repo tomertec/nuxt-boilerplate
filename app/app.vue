@@ -265,11 +265,13 @@ const navLinks = computed(() => {
       </aside>
 
       <!-- Mobile backdrop -->
-      <div
-        v-if="sidebarMobileOpen"
-        class="fixed inset-0 z-40 bg-black/50 md:hidden"
-        @click="sidebarMobileOpen = false"
-      />
+      <Transition name="backdrop">
+        <div
+          v-if="sidebarMobileOpen"
+          class="fixed inset-0 z-40 bg-black/50 md:hidden"
+          @click="sidebarMobileOpen = false"
+        />
+      </Transition>
 
       <!-- Main content -->
       <main class="flex-1 min-w-0 h-full overflow-y-auto" style="background: var(--surface-base);">
@@ -313,5 +315,17 @@ const navLinks = computed(() => {
 .sidebar-content-leave-to {
   opacity: 0;
   transform: translateX(-8px);
+}
+
+/* Mobile backdrop fade */
+.backdrop-enter-active {
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.backdrop-leave-active {
+  transition: opacity 0.2s ease;
+}
+.backdrop-enter-from,
+.backdrop-leave-to {
+  opacity: 0;
 }
 </style>
