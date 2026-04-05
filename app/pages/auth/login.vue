@@ -72,6 +72,13 @@ async function handleLogin() {
           block
           @click="navigateTo('/api/auth/github', { external: true })"
         />
+        <UButton
+          label="Continue with Google"
+          icon="i-lucide-chrome"
+          variant="soft"
+          block
+          @click="navigateTo('/api/auth/google', { external: true })"
+        />
       </div>
 
       <p class="text-center text-[12px] text-label mt-6">
