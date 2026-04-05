@@ -4,6 +4,11 @@ export default defineNuxtConfig({
   future: { compatibilityVersion: 4 },
   css: ['~/assets/css/main.css'],
   compatibilityDate: '2025-01-15',
+  nitro: {
+    experimental: {
+      websocket: true,
+    },
+  },
   app: {
     head: {
       title: 'Nuxt Boilerplate',
