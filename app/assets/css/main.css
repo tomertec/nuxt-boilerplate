@@ -83,6 +83,13 @@
 
   /* Noise texture overlay */
   --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+
+  /* Animation easings */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-heavy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .dark {
@@ -402,24 +409,46 @@ body {
 }
 
 /* ============================================
-   Page Transitions — Enhanced
+   Page Transitions — Cinematic
    ============================================ */
 
-.page-enter-active,
+.page-enter-active {
+  transition:
+    opacity 0.3s var(--ease-spring),
+    transform 0.3s var(--ease-spring),
+    filter 0.3s var(--ease-spring);
+}
+
 .page-leave-active {
   transition:
-    opacity 0.22s ease,
-    transform 0.22s ease;
+    opacity 0.2s cubic-bezier(0.55, 0, 1, 0.45),
+    transform 0.2s cubic-bezier(0.55, 0, 1, 0.45),
+    filter 0.2s cubic-bezier(0.55, 0, 1, 0.45);
 }
 
 .page-enter-from {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px) scale(0.985);
+  filter: blur(4px);
 }
 
 .page-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-4px) scale(1.005);
+  filter: blur(2px);
+}
+
+.layout-enter-active,
+.layout-leave-active {
+  transition:
+    opacity 0.25s var(--ease-spring),
+    filter 0.25s var(--ease-spring);
+}
+
+.layout-enter-from,
+.layout-leave-to {
+  opacity: 0;
+  filter: blur(3px);
 }
 
 /* ============================================
