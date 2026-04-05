@@ -67,6 +67,9 @@ async function handleCreate() {
   <div>
     <PageHeader title="Items">
       <span class="font-mono text-[11px] text-meta">{{ items.length }}</span>
+      <NuxtLink to="/items/table">
+        <UButton label="Table View" icon="i-lucide-table-2" size="sm" variant="ghost" />
+      </NuxtLink>
       <UButton label="Export JSON" icon="i-lucide-download" size="sm" variant="ghost" @click="exportItems('json')" />
       <UButton label="Export CSV" icon="i-lucide-file-spreadsheet" size="sm" variant="ghost" @click="exportItems('csv')" />
       <UButton label="Import" icon="i-lucide-upload" size="sm" variant="ghost" @click="fileInput?.click()" />
