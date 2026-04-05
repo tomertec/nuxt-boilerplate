@@ -10,6 +10,48 @@ const sidebarCollapsed = useState('sidebar-collapsed', () => false)
 const sidebarMobileOpen = ref(false)
 const colorMode = useColorMode()
 const showSearch = ref(false)
+const showShortcuts = ref(false)
+
+// Keyboard shortcuts
+if (import.meta.client) {
+  let gPressed = false
+  let gTimeout: ReturnType<typeof setTimeout>
+  const router = useRouter()
+
+  const shortcutHandler = (e: KeyboardEvent) => {
+    // Ignore if typing in an input
+    const tag = (e.target as HTMLElement).tagName
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+
+    if (e.key === '?') {
+      e.preventDefault()
+      showShortcuts.value = true
+      return
+    }
+
+    if (e.key === 'g' || e.key === 'G') {
+      if (!gPressed) {
+        gPressed = true
+        gTimeout = setTimeout(() => { gPressed = false }, 1000)
+        return
+      }
+    }
+
+    if (gPressed) {
+      gPressed = false
+      clearTimeout(gTimeout)
+      const map: Record<string, string> = { h: '/', i: '/items', a: '/activity', s: '/settings' }
+      const path = map[e.key.toLowerCase()]
+      if (path) {
+        e.preventDefault()
+        router.push(path)
+      }
+    }
+  }
+
+  onMounted(() => document.addEventListener('keydown', shortcutHandler))
+  onUnmounted(() => document.removeEventListener('keydown', shortcutHandler))
+}
 
 function toggleTheme() {
   colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
@@ -230,6 +272,7 @@ const navLinks = computed(() => {
       </main>
     </div>
     <GlobalSearch v-model:open="showSearch" />
+    <KeyboardShortcuts v-model:open="showShortcuts" />
   </UApp>
 </template>
 
