@@ -4,6 +4,15 @@ import type { Notification } from '~/types'
 const { notifications, unreadCount, fetchAll, markRead, markAllRead } = useNotifications()
 const open = ref(false)
 
+const bellRinging = ref(false)
+
+watch(unreadCount, (newVal, oldVal) => {
+  if (newVal > oldVal) {
+    bellRinging.value = true
+    setTimeout(() => { bellRinging.value = false }, 700)
+  }
+})
+
 onMounted(() => fetchAll())
 
 const iconForType: Record<Notification['type'], string> = {
@@ -39,10 +48,10 @@ function timeAgo(dateStr: string) {
       @mouseenter="($event.currentTarget as HTMLElement).style.background = 'var(--surface-hover)'"
       @mouseleave="($event.currentTarget as HTMLElement).style.background = 'transparent'"
     >
-      <UIcon name="i-lucide-bell" class="size-4" />
+      <UIcon name="i-lucide-bell" class="size-4" :class="{ 'bell-ring': bellRinging }" />
       <span
         v-if="unreadCount > 0"
-        class="absolute -top-0.5 -right-0.5 size-4 rounded-full text-[9px] font-bold flex items-center justify-center text-white"
+        class="absolute -top-0.5 -right-0.5 size-4 rounded-full text-[9px] font-bold flex items-center justify-center text-white badge-bounce-in"
         style="background: var(--error);"
       >
         {{ unreadCount > 9 ? '9+' : unreadCount }}
