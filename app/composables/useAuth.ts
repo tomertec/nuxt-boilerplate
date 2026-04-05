@@ -1,21 +1,56 @@
-const user = ref<{ name: string; email: string } | null>(null)
+interface AuthUser {
+  id: string
+  name: string
+  email: string
+}
+
+const user = ref<AuthUser | null>(null)
 const isAuthenticated = computed(() => !!user.value)
+const loading = ref(false)
 
 export function useAuth() {
-  function login(email: string, _password: string) {
-    user.value = { name: email.split('@')[0], email }
-    navigateTo('/')
+  async function fetchUser() {
+    try {
+      const res = await $fetch<{ user: AuthUser | null }>('/api/auth/me')
+      user.value = res.user
+    } catch {
+      user.value = null
+    }
   }
 
-  function register(name: string, email: string, _password: string) {
-    user.value = { name, email }
-    navigateTo('/')
+  async function login(email: string, password: string) {
+    loading.value = true
+    try {
+      const res = await $fetch<{ user: AuthUser }>('/api/auth/login', {
+        method: 'POST',
+        body: { email, password },
+      })
+      user.value = res.user
+      navigateTo('/')
+    } finally {
+      loading.value = false
+    }
   }
 
-  function logout() {
+  async function register(name: string, email: string, password: string) {
+    loading.value = true
+    try {
+      const res = await $fetch<{ user: AuthUser }>('/api/auth/register', {
+        method: 'POST',
+        body: { name, email, password },
+      })
+      user.value = res.user
+      navigateTo('/')
+    } finally {
+      loading.value = false
+    }
+  }
+
+  async function logout() {
+    await $fetch('/api/auth/logout', { method: 'POST' })
     user.value = null
     navigateTo('/auth/login')
   }
 
-  return { user, isAuthenticated, login, register, logout }
+  return { user, isAuthenticated, loading, login, register, logout, fetchUser }
 }

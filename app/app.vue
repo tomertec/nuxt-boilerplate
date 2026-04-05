@@ -3,6 +3,7 @@ const route = useRoute()
 const { items, fetchAll: fetchItems } = useItems()
 const { load: loadTheme, themeConfig } = useTheme()
 const { fetchAll: fetchNotifications } = useNotifications()
+const { user: authUser, logout: authLogout, fetchUser } = useAuth()
 
 const sidebarCollapsed = useState('sidebar-collapsed', () => false)
 const sidebarMobileOpen = ref(false)
@@ -36,7 +37,7 @@ function badgeFor(to: string) {
 }
 
 onMounted(async () => {
-  await Promise.all([fetchItems(), loadTheme(), fetchNotifications()])
+  await Promise.all([fetchItems(), loadTheme(), fetchNotifications(), fetchUser()])
 })
 
 const navLinks = [
@@ -142,6 +143,35 @@ const navLinks = [
               <kbd class="text-[9px] font-mono px-1.5 py-0.5 rounded" style="background: var(--badge-subtle-bg); color: var(--text-disabled);">⌘K</kbd>
             </template>
           </button>
+        </div>
+
+        <!-- User -->
+        <div v-if="authUser" :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'">
+          <div
+            class="flex items-center rounded-lg"
+            :class="sidebarCollapsed ? 'justify-center px-0 py-2' : 'gap-2 px-3 py-2'"
+          >
+            <div
+              class="size-6 rounded-full flex items-center justify-center shrink-0 text-[10px] font-bold text-white"
+              style="background: var(--accent);"
+            >
+              {{ authUser.name.charAt(0).toUpperCase() }}
+            </div>
+            <template v-if="!sidebarCollapsed">
+              <div class="flex-1 min-w-0">
+                <div class="text-[12px] font-medium truncate" style="color: var(--text-primary);">{{ authUser.name }}</div>
+                <div class="text-[10px] truncate" style="color: var(--text-disabled);">{{ authUser.email }}</div>
+              </div>
+              <button
+                class="size-6 flex items-center justify-center rounded-md transition-colors focus-ring press-scale"
+                style="color: var(--text-tertiary);"
+                title="Sign out"
+                @click="authLogout"
+              >
+                <UIcon name="i-lucide-log-out" class="size-3.5" />
+              </button>
+            </template>
+          </div>
         </div>
 
         <!-- Notifications -->

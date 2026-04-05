@@ -2,6 +2,7 @@
 definePageMeta({ layout: false })
 
 const { login } = useAuth()
+const toast = useToast()
 const email = ref('')
 const password = ref('')
 const loading = ref(false)
@@ -9,7 +10,9 @@ const loading = ref(false)
 async function handleLogin() {
   loading.value = true
   try {
-    login(email.value, password.value)
+    await login(email.value, password.value)
+  } catch (e: any) {
+    toast.add({ title: e.data?.message || 'Login failed', color: 'error' })
   } finally {
     loading.value = false
   }

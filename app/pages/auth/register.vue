@@ -2,6 +2,7 @@
 definePageMeta({ layout: false })
 
 const { register } = useAuth()
+const toast = useToast()
 const name = ref('')
 const email = ref('')
 const password = ref('')
@@ -10,7 +11,9 @@ const loading = ref(false)
 async function handleRegister() {
   loading.value = true
   try {
-    register(name.value, email.value, password.value)
+    await register(name.value, email.value, password.value)
+  } catch (e: any) {
+    toast.add({ title: e.data?.message || 'Registration failed', color: 'error' })
   } finally {
     loading.value = false
   }
