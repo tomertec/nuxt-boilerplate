@@ -27,9 +27,21 @@ function animateCounter(target: number) {
   requestAnimationFrame(tick)
 }
 
+type StatsResponse = {
+  items: { total: number; active: number; archived: number }
+  notifications: { total: number; unread: number }
+  itemsByDay: { labels: string[]; data: number[] }
+}
+
+const stats = ref<StatsResponse | null>(null)
+
 onMounted(async () => {
   loading.value = true
-  await fetchAll()
+  const [, statsData] = await Promise.all([
+    fetchAll(),
+    $fetch<StatsResponse>('/api/stats'),
+  ])
+  stats.value = statsData
   loading.value = false
   nextTick(() => animateCounter(items.value.length))
 })
@@ -37,8 +49,30 @@ onMounted(async () => {
 watch(() => items.value.length, (v) => animateCounter(v))
 
 const statItems = computed(() => [
-  { to: '/items', count: animatedItemCount.value, label: 'Items', icon: 'i-lucide-box' },
+  { to: '/items', count: stats.value?.items.total ?? animatedItemCount.value, label: 'Items', icon: 'i-lucide-box' },
+  { to: '/items', count: stats.value?.items.active ?? 0, label: 'Active', icon: 'i-lucide-check-circle' },
+  { to: '/notifications', count: stats.value?.notifications.total ?? 0, label: 'Notifications', icon: 'i-lucide-bell' },
+  { to: '/notifications', count: stats.value?.notifications.unread ?? 0, label: 'Unread', icon: 'i-lucide-bell-dot' },
 ])
+
+const lineData = computed(() => ({
+  labels: stats.value?.itemsByDay.labels || [],
+  datasets: [{
+    data: stats.value?.itemsByDay.data || [],
+    borderColor: 'rgb(20, 184, 166)',
+    backgroundColor: 'rgba(20, 184, 166, 0.1)',
+    fill: true,
+  }],
+}))
+
+const doughnutData = computed(() => ({
+  labels: ['Active', 'Archived'],
+  datasets: [{
+    data: [stats.value?.items.active || 0, stats.value?.items.archived || 0],
+    backgroundColor: ['rgb(20, 184, 166)', 'rgb(161, 161, 170)'],
+    borderWidth: 0,
+  }],
+}))
 
 const quickActions = [
   { to: '/items', label: 'Manage Items', description: 'Create and organize items', icon: 'i-lucide-box' },
@@ -67,7 +101,7 @@ const quickActions = [
       <div v-else class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <NuxtLink
           v-for="item in statItems"
-          :key="item.to"
+          :key="item.label"
           :to="item.to"
           class="relative rounded-xl p-5 focus-ring hover-stat overflow-hidden group bg-card"
         >
@@ -86,6 +120,25 @@ const quickActions = [
             <span class="stat-number counter-animate">{{ item.count }}</span>
           </div>
         </NuxtLink>
+      </div>
+
+      <!-- Charts grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Items This Week -->
+        <div class="bg-card rounded-xl p-5">
+          <h2 class="text-section-title mb-4">Items This Week</h2>
+          <div class="h-40">
+            <DashboardChart type="line" :data="lineData" />
+          </div>
+        </div>
+
+        <!-- Item Status -->
+        <div class="bg-card rounded-xl p-5">
+          <h2 class="text-section-title mb-4">Item Status</h2>
+          <div class="h-40">
+            <DashboardChart type="doughnut" :data="doughnutData" />
+          </div>
+        </div>
       </div>
 
       <!-- Quick actions -->
