@@ -57,6 +57,9 @@ async function handleLogin() {
           <input v-model="password" type="password" class="field-input" placeholder="••••••••" required />
           <span v-if="errors.password" class="text-[11px]" style="color: var(--error);">{{ errors.password }}</span>
         </div>
+        <div class="text-right">
+          <NuxtLink to="/auth/forgot-password" class="text-[11px] font-medium" style="color: var(--accent);">Forgot password?</NuxtLink>
+        </div>
         <UButton type="submit" label="Sign in" block :loading="loading" />
       </form>
 
