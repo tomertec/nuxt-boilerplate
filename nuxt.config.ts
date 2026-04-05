@@ -6,7 +6,7 @@ export default defineNuxtConfig({
       { code: 'he', name: 'עברית', file: 'he.json', dir: 'rtl' },
     ],
     defaultLocale: 'en',
-    langDir: 'i18n/locales',
+    langDir: 'locales',
     strategy: 'no_prefix',
   },
   devtools: { enabled: true },
