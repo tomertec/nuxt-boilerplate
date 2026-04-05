@@ -2,6 +2,7 @@
 const route = useRoute()
 const { items, fetchAll: fetchItems } = useItems()
 const { load: loadTheme, themeConfig } = useTheme()
+const { fetchAll: fetchNotifications } = useNotifications()
 
 const sidebarCollapsed = useState('sidebar-collapsed', () => false)
 const sidebarMobileOpen = ref(false)
@@ -35,7 +36,7 @@ function badgeFor(to: string) {
 }
 
 onMounted(async () => {
-  await Promise.all([fetchItems(), loadTheme()])
+  await Promise.all([fetchItems(), loadTheme(), fetchNotifications()])
 })
 
 const navLinks = [
@@ -141,6 +142,13 @@ const navLinks = [
               <kbd class="text-[9px] font-mono px-1.5 py-0.5 rounded" style="background: var(--badge-subtle-bg); color: var(--text-disabled);">⌘K</kbd>
             </template>
           </button>
+        </div>
+
+        <!-- Notifications -->
+        <div :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'">
+          <div :class="sidebarCollapsed ? 'flex justify-center' : 'flex justify-start px-3'">
+            <NotificationBell />
+          </div>
         </div>
 
         <!-- Theme toggle -->
