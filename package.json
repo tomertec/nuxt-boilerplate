@@ -15,7 +15,8 @@
     "@vue-flow/core": "^1.41",
     "@vue-flow/minimap": "^1.5",
     "marked": "^17.0.5",
-    "nuxt": "^3.16"
+    "nuxt": "^3.16",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2",
