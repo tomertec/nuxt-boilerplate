@@ -36,7 +36,7 @@ const defaultOptions = computed(() => ({
 </script>
 
 <template>
-  <div class="relative">
+  <div class="relative h-full w-full">
     <ClientOnly>
       <Line v-if="type === 'line'" :data="data" :options="defaultOptions" />
       <Doughnut v-else-if="type === 'doughnut'" :data="data" :options="defaultOptions" />
