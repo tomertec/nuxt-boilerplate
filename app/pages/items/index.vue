@@ -8,6 +8,7 @@ useSeoMeta({
   ogDescription: 'Browse, create, and manage items with search and import/export.',
 })
 
+const { canEdit } = useRBAC()
 const { items, fetchAll, create } = useItems()
 const toast = useToast()
 
@@ -87,9 +88,9 @@ async function handleCreate() {
       </NuxtLink>
       <UButton label="Export JSON" icon="i-lucide-download" size="sm" variant="ghost" @click="exportItems('json')" />
       <UButton label="Export CSV" icon="i-lucide-file-spreadsheet" size="sm" variant="ghost" @click="exportItems('csv')" />
-      <UButton label="Import" icon="i-lucide-upload" size="sm" variant="ghost" @click="fileInput?.click()" />
-      <input ref="fileInput" type="file" accept=".json" class="hidden" @change="importItems" />
-      <UButton label="New Item" icon="i-lucide-plus" size="sm" @click="showCreate = true" />
+      <UButton v-if="canEdit()" label="Import" icon="i-lucide-upload" size="sm" variant="ghost" @click="fileInput?.click()" />
+      <input v-if="canEdit()" ref="fileInput" type="file" accept=".json" class="hidden" @change="importItems" />
+      <UButton v-if="canEdit()" label="New Item" icon="i-lucide-plus" size="sm" @click="showCreate = true" />
     </PageHeader>
 
     <div class="px-6 py-5 space-y-4">

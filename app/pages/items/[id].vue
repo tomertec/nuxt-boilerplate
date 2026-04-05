@@ -2,6 +2,7 @@
 import type { Item } from '~/types'
 import { updateItemSchema } from '~~/shared/schemas/item'
 
+const { canEdit } = useRBAC()
 const route = useRoute()
 const router = useRouter()
 const { items, fetchAll, update, remove } = useItems()
@@ -86,6 +87,7 @@ async function handleDelete() {
         @click="router.push('/items')"
       />
       <UButton
+        v-if="canEdit()"
         label="Delete"
         icon="i-lucide-trash-2"
         variant="ghost"
@@ -94,6 +96,7 @@ async function handleDelete() {
         @click="showDeleteConfirm = true"
       />
       <UButton
+        v-if="canEdit()"
         label="Save"
         icon="i-lucide-check"
         size="sm"

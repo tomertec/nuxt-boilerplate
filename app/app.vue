@@ -4,6 +4,7 @@ const { items, fetchAll: fetchItems } = useItems()
 const { load: loadTheme, themeConfig } = useTheme()
 const { fetchAll: fetchNotifications } = useNotifications()
 const { user: authUser, logout: authLogout, fetchUser } = useAuth()
+const { isAdmin } = useRBAC()
 
 const sidebarCollapsed = useState('sidebar-collapsed', () => false)
 const sidebarMobileOpen = ref(false)
@@ -40,14 +41,20 @@ onMounted(async () => {
   await Promise.all([fetchItems(), loadTheme(), fetchNotifications(), fetchUser()])
 })
 
-const navLinks = [
-  { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/' },
-  { label: 'Items', icon: 'i-lucide-box', to: '/items' },
-  { label: 'Activity', icon: 'i-lucide-activity', to: '/activity' },
-  { label: 'Graph', icon: 'i-lucide-workflow', to: '/graph' },
-  { label: 'Demos', icon: 'i-lucide-flask-conical', to: '/demo' },
-  { label: 'Settings', icon: 'i-lucide-settings', to: '/settings' },
-]
+const navLinks = computed(() => {
+  const links = [
+    { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/' },
+    { label: 'Items', icon: 'i-lucide-box', to: '/items' },
+    { label: 'Activity', icon: 'i-lucide-activity', to: '/activity' },
+    { label: 'Graph', icon: 'i-lucide-workflow', to: '/graph' },
+    { label: 'Demos', icon: 'i-lucide-flask-conical', to: '/demo' },
+    { label: 'Settings', icon: 'i-lucide-settings', to: '/settings' },
+  ]
+  if (isAdmin()) {
+    links.push({ label: 'Admin', icon: 'i-lucide-shield', to: '/admin/users' })
+  }
+  return links
+})
 </script>
 
 <template>
@@ -162,6 +169,7 @@ const navLinks = [
               <div class="flex-1 min-w-0">
                 <div class="text-[12px] font-medium truncate" style="color: var(--text-primary);">{{ authUser.name }}</div>
                 <div class="text-[10px] truncate" style="color: var(--text-disabled);">{{ authUser.email }}</div>
+                <div class="text-[9px] font-mono uppercase tracking-wider mt-0.5" style="color: var(--accent);">{{ authUser.role }}</div>
               </div>
               <button
                 class="size-6 flex items-center justify-center rounded-md transition-colors focus-ring press-scale"
