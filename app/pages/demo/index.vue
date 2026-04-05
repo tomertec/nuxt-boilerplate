@@ -3,6 +3,7 @@ const demos = [
   { to: '/demo/toasts', label: 'Toast Notifications', description: 'Success, error, warning, info toasts', icon: 'i-lucide-bell' },
   { to: '/demo/markdown', label: 'Markdown Renderer', description: 'Live GFM editor with preview', icon: 'i-lucide-file-text' },
   { to: '/demo/env', label: 'Environment', description: 'Server & client runtime info', icon: 'i-lucide-monitor' },
+  { to: '/demo/websocket', label: 'WebSocket', description: 'Real-time synced counter across tabs', icon: 'i-lucide-radio' },
 ]
 </script>
 
