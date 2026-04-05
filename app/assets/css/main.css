@@ -565,6 +565,32 @@ body {
 }
 
 /* ============================================
+   Card Appear — Spring Pop
+   ============================================ */
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+    filter: blur(4px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.015) translateY(-2px);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.card-appear {
+  animation: cardAppear 0.4s var(--ease-spring) both;
+}
+
+/* ============================================
    Form Elements
    ============================================ */
 
@@ -852,9 +878,9 @@ body {
   border: 2px solid transparent;
   cursor: pointer;
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    border-color 0.15s ease;
+    transform 0.3s var(--ease-bounce),
+    box-shadow 0.3s var(--ease-spring),
+    border-color 0.2s var(--ease-spring);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -864,16 +890,16 @@ body {
 }
 
 .color-picker__swatch:hover {
-  transform: scale(1.15);
-  box-shadow: 0 0 10px var(--swatch-glow, rgba(255, 255, 255, 0.15));
+  transform: scale(1.2);
+  box-shadow: 0 0 12px var(--swatch-glow, rgba(255, 255, 255, 0.15));
 }
 
 .color-picker__swatch--active {
   border-color: var(--swatch-ring);
   box-shadow:
     0 0 0 2px var(--surface-base),
-    0 0 14px var(--swatch-glow, var(--swatch-ring));
-  transform: scale(1.1);
+    0 0 16px var(--swatch-glow, var(--swatch-ring));
+  transform: scale(1.15);
 }
 
 .color-picker__swatch:focus-visible {
