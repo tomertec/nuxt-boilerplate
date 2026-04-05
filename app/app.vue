@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
+const { t } = useI18n()
 const { items, fetchAll: fetchItems } = useItems()
 const { load: loadTheme, themeConfig } = useTheme()
 const { fetchAll: fetchNotifications } = useNotifications()
@@ -85,15 +86,15 @@ onMounted(async () => {
 
 const navLinks = computed(() => {
   const links = [
-    { label: 'Dashboard', icon: 'i-lucide-layout-dashboard', to: '/' },
-    { label: 'Items', icon: 'i-lucide-box', to: '/items' },
-    { label: 'Activity', icon: 'i-lucide-activity', to: '/activity' },
-    { label: 'Graph', icon: 'i-lucide-workflow', to: '/graph' },
-    { label: 'Demos', icon: 'i-lucide-flask-conical', to: '/demo' },
-    { label: 'Settings', icon: 'i-lucide-settings', to: '/settings' },
+    { label: t('nav.dashboard'), icon: 'i-lucide-layout-dashboard', to: '/' },
+    { label: t('nav.items'), icon: 'i-lucide-box', to: '/items' },
+    { label: t('nav.activity'), icon: 'i-lucide-activity', to: '/activity' },
+    { label: t('nav.graph'), icon: 'i-lucide-workflow', to: '/graph' },
+    { label: t('nav.demos'), icon: 'i-lucide-flask-conical', to: '/demo' },
+    { label: t('nav.settings'), icon: 'i-lucide-settings', to: '/settings' },
   ]
   if (isAdmin()) {
-    links.push({ label: 'Admin', icon: 'i-lucide-shield', to: '/admin/users' })
+    links.push({ label: t('nav.admin'), icon: 'i-lucide-shield', to: '/admin/users' })
   }
   return links
 })
@@ -229,6 +230,13 @@ const navLinks = computed(() => {
         <div :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'">
           <div :class="sidebarCollapsed ? 'flex justify-center' : 'flex justify-start px-3'">
             <NotificationBell />
+          </div>
+        </div>
+
+        <!-- Language -->
+        <div :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'">
+          <div :class="sidebarCollapsed ? 'flex justify-center' : 'flex justify-start px-3'">
+            <LanguageSwitcher />
           </div>
         </div>
 
