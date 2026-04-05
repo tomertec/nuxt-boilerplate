@@ -36,7 +36,7 @@ export default defineEventHandler(async (event) => {
   users.push(user)
   await writeDb('users.json', users)
 
-  const session = await useSession(event, { password: useRuntimeConfig().session.password })
+  const session = await useSession(event, { password: (useRuntimeConfig() as any).session.password })
   await session.update({ userId: user.id, name: user.name, email: user.email })
 
   return { user: { id: user.id, name: user.name, email: user.email } }

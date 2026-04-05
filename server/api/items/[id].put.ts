@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Item not found' })
   }
 
-  items[index] = { ...items[index], ...parsed.data, id: items[index]!.id, createdAt: items[index]!.createdAt }
+  items[index] = { ...items[index]!, ...parsed.data, id: items[index]!.id, createdAt: items[index]!.createdAt }
   await writeDb('items.json', items)
   return items[index]
 })

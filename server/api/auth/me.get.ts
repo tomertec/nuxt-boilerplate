@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  const session = await useSession(event, { password: useRuntimeConfig().session.password })
+  const session = await useSession(event, { password: (useRuntimeConfig() as any).session.password })
   if (!session.data?.userId) {
     return { user: null }
   }
