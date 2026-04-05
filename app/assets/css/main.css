@@ -452,6 +452,81 @@ body {
 }
 
 /* ============================================
+   Modal & Popover Animations
+   ============================================ */
+
+/* Backdrop fade */
+[data-state="open"] > [data-overlay] {
+  animation: overlayIn 0.25s var(--ease-spring) both;
+}
+[data-state="closed"] > [data-overlay] {
+  animation: overlayOut 0.15s ease both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Modal content — scale + blur spring */
+[data-state="open"] > [role="dialog"],
+[data-state="open"] > [data-content] {
+  animation: modalIn 0.3s var(--ease-spring) both;
+}
+
+[data-state="closed"] > [role="dialog"],
+[data-state="closed"] > [data-content] {
+  animation: modalOut 0.15s ease both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(6px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes modalOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+}
+
+/* Popover content */
+[data-radix-popper-content-wrapper] [data-state="open"] {
+  animation: popoverIn 0.2s var(--ease-bounce) both;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ============================================
    Form Elements
    ============================================ */
 
