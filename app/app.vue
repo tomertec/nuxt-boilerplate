@@ -161,9 +161,13 @@ const navLinks = computed(() => {
             :title="sidebarCollapsed ? link.label : undefined"
           >
             <div
-              v-if="isActive(link.to)"
-              class="absolute left-0 top-1/2 -translate-y-1/2 w-[2.5px] h-4 rounded-r-full"
-              style="background: var(--accent); box-shadow: 0 0 10px var(--accent-glow);"
+              class="absolute left-0 top-1/2 -translate-y-1/2 w-[2.5px] rounded-r-full transition-all duration-300"
+              :class="isActive(link.to) ? 'h-4 opacity-100' : 'h-0 opacity-0'"
+              :style="{
+                background: 'var(--accent)',
+                boxShadow: isActive(link.to) ? '0 0 10px var(--accent-glow)' : 'none',
+                transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              }"
             />
             <UIcon :name="link.icon" class="size-[15px] shrink-0 transition-colors duration-150" :style="{ color: isActive(link.to) ? 'var(--accent)' : undefined }" />
             <template v-if="!sidebarCollapsed">
