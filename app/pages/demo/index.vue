@@ -4,6 +4,7 @@ const demos = [
   { to: '/demo/markdown', label: 'Markdown Renderer', description: 'Live GFM editor with preview', icon: 'i-lucide-file-text' },
   { to: '/demo/env', label: 'Environment', description: 'Server & client runtime info', icon: 'i-lucide-monitor' },
   { to: '/demo/websocket', label: 'WebSocket', description: 'Real-time synced counter across tabs', icon: 'i-lucide-radio' },
+  { to: '/demo/upload', label: 'File Upload', description: 'Drag-and-drop upload with file listing', icon: 'i-lucide-upload-cloud' },
 ]
 </script>
 
