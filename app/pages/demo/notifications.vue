@@ -24,7 +24,7 @@ async function sendNotification(type: 'info' | 'success' | 'warning' | 'error') 
       warning: 'You have used 85% of your storage quota.',
       error: 'Pipeline failed at the test stage.',
     }
-    await add({ title: titles[type], description: descriptions[type], type })
+    await add({ title: titles[type]!, description: descriptions[type], type })
   } finally {
     sending.value = false
   }
