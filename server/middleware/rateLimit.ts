@@ -20,7 +20,7 @@ export default defineEventHandler((event) => {
 
   entry.count++
   if (entry.count > limit) {
-    setResponseHeader(event, 'Retry-After', String(Math.ceil((entry.resetAt - now) / 1000)))
+    setResponseHeader(event, 'Retry-After', Math.ceil((entry.resetAt - now) / 1000))
     throw createError({ statusCode: 429, statusMessage: 'Too many requests' })
   }
 })
