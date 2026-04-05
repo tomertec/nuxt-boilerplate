@@ -31,6 +31,7 @@ export default defineNuxtConfig({
       clientSecret: process.env.MICROSOFT_CLIENT_SECRET || '',
       tenantId: process.env.MICROSOFT_TENANT_ID || 'common',
     },
+    resendApiKey: process.env.RESEND_API_KEY || '',
   },
   nitro: {
     experimental: {

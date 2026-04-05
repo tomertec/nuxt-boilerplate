@@ -23,6 +23,7 @@
     "drizzle-orm": "^0.45.2",
     "marked": "^17.0.5",
     "nuxt": "^3.16",
+    "resend": "^6.10.0",
     "vue-chartjs": "^5.3.3",
     "vuedraggable": "^4.1.0",
     "zod": "^4.3.6"
