@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Item } from '~/types'
+import { updateItemSchema } from '~~/shared/schemas/item'
 
 const route = useRoute()
 const router = useRouter()
@@ -21,6 +22,7 @@ useSeoMeta({
 const saving = ref(false)
 const deleting = ref(false)
 const showDeleteConfirm = ref(false)
+const saveErrors = ref<Record<string, string>>({})
 
 onMounted(async () => {
   await fetchAll()
@@ -34,6 +36,20 @@ onMounted(async () => {
 
 async function handleSave() {
   if (!item.value) return
+  const result = updateItemSchema.safeParse({
+    title: item.value.title,
+    description: item.value.description,
+    status: item.value.status,
+  })
+  if (!result.success) {
+    saveErrors.value = {}
+    for (const issue of result.error.issues) {
+      const key = issue.path[0] as string
+      if (!saveErrors.value[key]) saveErrors.value[key] = issue.message
+    }
+    return
+  }
+  saveErrors.value = {}
   saving.value = true
   try {
     await update(itemId, {
@@ -90,11 +106,13 @@ async function handleDelete() {
       <div class="field-group">
         <label class="field-label">Title</label>
         <input v-model="item.title" class="field-input" />
+        <span v-if="saveErrors.title" class="text-[11px]" style="color: var(--error);">{{ saveErrors.title }}</span>
       </div>
 
       <div class="field-group">
         <label class="field-label">Description</label>
         <textarea v-model="item.description" class="field-textarea" rows="4" />
+        <span v-if="saveErrors.description" class="text-[11px]" style="color: var(--error);">{{ saveErrors.description }}</span>
       </div>
 
       <div class="field-group">

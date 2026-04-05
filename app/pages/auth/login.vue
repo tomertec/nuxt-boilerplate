@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { loginSchema } from '~~/shared/schemas/auth'
+
 definePageMeta({ layout: false })
 
 const { login } = useAuth()
@@ -6,8 +8,19 @@ const toast = useToast()
 const email = ref('')
 const password = ref('')
 const loading = ref(false)
+const errors = ref<Record<string, string>>({})
 
 async function handleLogin() {
+  const result = loginSchema.safeParse({ email: email.value, password: password.value })
+  if (!result.success) {
+    errors.value = {}
+    for (const issue of result.error.issues) {
+      const key = issue.path[0] as string
+      if (!errors.value[key]) errors.value[key] = issue.message
+    }
+    return
+  }
+  errors.value = {}
   loading.value = true
   try {
     await login(email.value, password.value)
@@ -37,10 +50,12 @@ async function handleLogin() {
         <div class="field-group">
           <label class="field-label">Email</label>
           <input v-model="email" type="email" class="field-input" placeholder="you@example.com" required />
+          <span v-if="errors.email" class="text-[11px]" style="color: var(--error);">{{ errors.email }}</span>
         </div>
         <div class="field-group">
           <label class="field-label">Password</label>
           <input v-model="password" type="password" class="field-input" placeholder="••••••••" required />
+          <span v-if="errors.password" class="text-[11px]" style="color: var(--error);">{{ errors.password }}</span>
         </div>
         <UButton type="submit" label="Sign in" block :loading="loading" />
       </form>

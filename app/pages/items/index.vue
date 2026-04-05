@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { createItemSchema } from '~~/shared/schemas/item'
+
 useSeoMeta({
   title: 'Items — Nuxt Boilerplate',
   ogTitle: 'Items — Nuxt Boilerplate',
@@ -14,6 +16,7 @@ const showCreate = ref(false)
 const newItem = ref({ title: '', description: '' })
 const creating = ref(false)
 const loading = ref(true)
+const createErrors = ref<Record<string, string>>({})
 
 function exportItems(format: 'json' | 'csv') {
   window.open(`/api/items/export?format=${format}`, '_blank')
@@ -50,7 +53,16 @@ onMounted(async () => {
 })
 
 async function handleCreate() {
-  if (!newItem.value.title.trim()) return
+  const result = createItemSchema.safeParse(newItem.value)
+  if (!result.success) {
+    createErrors.value = {}
+    for (const issue of result.error.issues) {
+      const key = issue.path[0] as string
+      if (!createErrors.value[key]) createErrors.value[key] = issue.message
+    }
+    return
+  }
+  createErrors.value = {}
   creating.value = true
   try {
     await create(newItem.value)
@@ -121,10 +133,12 @@ async function handleCreate() {
           <div class="field-group">
             <label class="field-label">Title</label>
             <input v-model="newItem.title" class="field-input" placeholder="Item title..." />
+            <span v-if="createErrors.title" class="text-[11px]" style="color: var(--error);">{{ createErrors.title }}</span>
           </div>
           <div class="field-group">
             <label class="field-label">Description</label>
             <textarea v-model="newItem.description" class="field-textarea" placeholder="Optional description..." rows="3" />
+            <span v-if="createErrors.description" class="text-[11px]" style="color: var(--error);">{{ createErrors.description }}</span>
           </div>
           <div class="flex justify-end gap-2">
             <UButton label="Cancel" variant="ghost" @click="showCreate = false" />

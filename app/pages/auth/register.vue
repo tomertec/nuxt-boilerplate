@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { registerSchema } from '~~/shared/schemas/auth'
+
 definePageMeta({ layout: false })
 
 const { register } = useAuth()
@@ -7,8 +9,19 @@ const name = ref('')
 const email = ref('')
 const password = ref('')
 const loading = ref(false)
+const errors = ref<Record<string, string>>({})
 
 async function handleRegister() {
+  const result = registerSchema.safeParse({ name: name.value, email: email.value, password: password.value })
+  if (!result.success) {
+    errors.value = {}
+    for (const issue of result.error.issues) {
+      const key = issue.path[0] as string
+      if (!errors.value[key]) errors.value[key] = issue.message
+    }
+    return
+  }
+  errors.value = {}
   loading.value = true
   try {
     await register(name.value, email.value, password.value)
@@ -38,14 +51,17 @@ async function handleRegister() {
         <div class="field-group">
           <label class="field-label">Name</label>
           <input v-model="name" type="text" class="field-input" placeholder="Your name" required />
+          <span v-if="errors.name" class="text-[11px]" style="color: var(--error);">{{ errors.name }}</span>
         </div>
         <div class="field-group">
           <label class="field-label">Email</label>
           <input v-model="email" type="email" class="field-input" placeholder="you@example.com" required />
+          <span v-if="errors.email" class="text-[11px]" style="color: var(--error);">{{ errors.email }}</span>
         </div>
         <div class="field-group">
           <label class="field-label">Password</label>
           <input v-model="password" type="password" class="field-input" placeholder="••••••••" required />
+          <span v-if="errors.password" class="text-[11px]" style="color: var(--error);">{{ errors.password }}</span>
         </div>
         <UButton type="submit" label="Create account" block :loading="loading" />
       </form>
