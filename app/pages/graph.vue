@@ -1,4 +1,11 @@
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Graph — Nuxt Boilerplate',
+  ogTitle: 'Graph — Nuxt Boilerplate',
+  description: 'Interactive graph visualization with VueFlow.',
+  ogDescription: 'Interactive graph visualization with VueFlow.',
+})
+
 import { VueFlow } from '@vue-flow/core'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'

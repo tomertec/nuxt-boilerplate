@@ -8,6 +8,16 @@ const toast = useToast()
 
 const itemId = route.params.id as string
 const item = ref<Item | null>(null)
+
+useHead({
+  title: computed(() => item.value ? `${item.value.title} — Nuxt Boilerplate` : 'Item — Nuxt Boilerplate'),
+})
+useSeoMeta({
+  ogTitle: 'Item Detail — Nuxt Boilerplate',
+  description: 'View and edit item details.',
+  ogDescription: 'View and edit item details.',
+})
+
 const saving = ref(false)
 const deleting = ref(false)
 const showDeleteConfirm = ref(false)

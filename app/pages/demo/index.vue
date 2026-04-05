@@ -1,4 +1,11 @@
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Demos — Nuxt Boilerplate',
+  ogTitle: 'Demos — Nuxt Boilerplate',
+  description: 'Example pages showcasing boilerplate features.',
+  ogDescription: 'Example pages showcasing boilerplate features.',
+})
+
 const demos = [
   { to: '/demo/toasts', label: 'Toast Notifications', description: 'Success, error, warning, info toasts', icon: 'i-lucide-bell' },
   { to: '/demo/markdown', label: 'Markdown Renderer', description: 'Live GFM editor with preview', icon: 'i-lucide-file-text' },

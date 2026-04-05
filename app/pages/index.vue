@@ -1,4 +1,11 @@
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Dashboard — Nuxt Boilerplate',
+  ogTitle: 'Dashboard — Nuxt Boilerplate',
+  description: 'Dashboard with stats, quick actions, and overview.',
+  ogDescription: 'Dashboard with stats, quick actions, and overview.',
+})
+
 const { items, fetchAll } = useItems()
 
 const loading = ref(true)

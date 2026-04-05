@@ -1,4 +1,11 @@
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Settings — Nuxt Boilerplate',
+  ogTitle: 'Settings — Nuxt Boilerplate',
+  description: 'Customize theme colors, fonts, and typography.',
+  ogDescription: 'Customize theme colors, fonts, and typography.',
+})
+
 const {
   themeConfig, load, save,
   setPrimary, setNeutral,

@@ -1,4 +1,11 @@
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Items — Nuxt Boilerplate',
+  ogTitle: 'Items — Nuxt Boilerplate',
+  description: 'Browse, create, and manage items with search and import/export.',
+  ogDescription: 'Browse, create, and manage items with search and import/export.',
+})
+
 const { items, fetchAll, create } = useItems()
 const toast = useToast()
 
