@@ -14,8 +14,10 @@
     "@vue-flow/controls": "^1.1",
     "@vue-flow/core": "^1.41",
     "@vue-flow/minimap": "^1.5",
+    "chart.js": "^4.5.1",
     "marked": "^17.0.5",
     "nuxt": "^3.16",
+    "vue-chartjs": "^5.3.3",
     "zod": "^4.3.6"
   },
   "devDependencies": {
