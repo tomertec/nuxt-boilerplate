@@ -10,5 +10,6 @@ export default defineEventHandler(async (event) => {
   }
 
   await writeDb('items.json', filtered)
+  await logActivity({ action: 'item.deleted', subject: 'Item removed' })
   return { ok: true }
 })

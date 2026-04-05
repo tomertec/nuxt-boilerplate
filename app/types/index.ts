@@ -49,3 +49,13 @@ export interface Notification {
   read: boolean
   createdAt: string
 }
+
+export interface ActivityEvent {
+  id: string
+  action: 'item.created' | 'item.updated' | 'item.deleted' | 'user.login' | 'user.register'
+  subject: string
+  detail?: string
+  userId?: string
+  userName?: string
+  createdAt: string
+}

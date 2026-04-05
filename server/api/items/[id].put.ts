@@ -22,5 +22,6 @@ export default defineEventHandler(async (event) => {
 
   items[index] = { ...items[index]!, ...parsed.data, id: items[index]!.id, createdAt: items[index]!.createdAt }
   await writeDb('items.json', items)
+  await logActivity({ action: 'item.updated', subject: items[index]!.title })
   return items[index]
 })

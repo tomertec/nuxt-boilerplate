@@ -29,6 +29,7 @@ export default defineEventHandler(async (event) => {
 
   const session = await useSession(event, { password: (useRuntimeConfig() as any).session.password })
   await session.update({ userId: user.id, name: user.name, email: user.email })
+  await logActivity({ action: 'user.login', subject: user.name, userId: user.id, userName: user.name })
 
   return { user: { id: user.id, name: user.name, email: user.email } }
 })

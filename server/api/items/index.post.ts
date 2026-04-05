@@ -24,5 +24,6 @@ export default defineEventHandler(async (event) => {
 
   items.push(item)
   await writeDb('items.json', items)
+  await logActivity({ action: 'item.created', subject: item.title })
   return item
 })
