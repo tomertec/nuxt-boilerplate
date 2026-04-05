@@ -11,3 +11,5 @@ data/sqlite.db-wal
 data/sqlite.db-shm
 test-results/
 playwright-report/
+CLAUDE.md
+docs/plans/
