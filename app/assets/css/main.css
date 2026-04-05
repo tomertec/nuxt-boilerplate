@@ -959,14 +959,14 @@ button:not(:disabled),
 }
 
 /* ============================================
-   Reusable Hover Patterns — Enhanced
+   Reusable Hover Patterns — Sprung
    ============================================ */
 
 .hover-row {
   border: 1px solid transparent;
   transition:
-    border-color 0.15s,
-    background 0.15s;
+    border-color 0.2s var(--ease-spring),
+    background 0.2s var(--ease-spring);
 }
 .hover-row:hover {
   border-color: var(--border-default);
@@ -975,48 +975,55 @@ button:not(:disabled),
 
 .hover-card {
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s,
-    transform 0.2s;
+    border-color 0.3s var(--ease-spring),
+    box-shadow 0.3s var(--ease-spring),
+    transform 0.3s var(--ease-spring);
 }
 .hover-card:hover {
   border-color: var(--border-default);
-  box-shadow: 0 4px 20px var(--card-shadow);
-  transform: translateY(-2px);
+  box-shadow:
+    0 4px 20px var(--card-shadow),
+    0 0 0 1px var(--border-subtle);
+  transform: translateY(-3px) scale(1.005);
 }
 .hover-card:active {
-  transform: translateY(0) scale(0.99);
-  transition-duration: 0.1s;
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.12s;
 }
 
 .hover-lift {
-  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 0.35s var(--ease-spring);
 }
 .hover-lift:hover {
-  transform: translateY(-4px) scale(1.015);
+  transform: translateY(-5px) scale(1.02);
   border-color: var(--border-emphasis) !important;
-  box-shadow: 0 12px 40px var(--card-shadow);
+  box-shadow:
+    0 16px 48px var(--card-shadow),
+    0 0 0 1px var(--border-subtle);
   background: var(--surface-overlay) !important;
   z-index: 10;
 }
 .hover-lift:active {
   transform: translateY(-1px) scale(0.99);
+  transition-duration: 0.1s;
 }
 
 .hover-stat {
   transition:
-    border-color 0.15s,
-    transform 0.2s,
-    box-shadow 0.2s;
+    border-color 0.25s var(--ease-spring),
+    transform 0.3s var(--ease-spring),
+    box-shadow 0.3s var(--ease-spring);
 }
 .hover-stat:hover {
   border-color: var(--border-default);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px var(--card-shadow);
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 24px var(--card-shadow),
+    0 0 0 1px var(--border-subtle);
 }
 
 .hover-bg {
-  transition: background 0.15s;
+  transition: background 0.2s var(--ease-spring);
 }
 .hover-bg:hover {
   background: var(--surface-hover);
@@ -1024,10 +1031,10 @@ button:not(:disabled),
 
 /* Haptic-like press for clickable elements */
 .press-scale {
-  transition: transform 0.1s ease;
+  transition: transform 0.15s var(--ease-bounce);
 }
 .press-scale:active {
-  transform: scale(0.97);
+  transform: scale(0.95);
 }
 
 /* ============================================
