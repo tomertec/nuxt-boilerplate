@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "dashboard": "לוח בקרה",
+    "items": "פריטים",
+    "activity": "פעילות",
+    "graph": "גרף",
+    "demos": "הדגמות",
+    "settings": "הגדרות",
+    "admin": "ניהול"
+  },
+  "auth": {
+    "signIn": "התחברות",
+    "signUp": "יצירת חשבון",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "name": "שם",
+    "logout": "התנתקות",
+    "noAccount": "אין לך חשבון?",
+    "hasAccount": "יש לך כבר חשבון?",
+    "or": "או",
+    "forgotPassword": "שכחת סיסמה?"
+  },
+  "common": {
+    "search": "חיפוש",
+    "create": "יצירה",
+    "save": "שמירה",
+    "cancel": "ביטול",
+    "delete": "מחיקה",
+    "loading": "טוען...",
+    "noResults": "לא נמצאו תוצאות"
+  },
+  "dashboard": {
+    "title": "לוח בקרה",
+    "welcome": "ברוכים הבאים ל-Nuxt Boilerplate",
+    "quickActions": "פעולות מהירות"
+  },
+  "items": {
+    "title": "פריטים",
+    "newItem": "פריט חדש",
+    "noItems": "אין פריטים עדיין",
+    "createFirst": "צרו את הפריט הראשון שלכם."
+  }
+}

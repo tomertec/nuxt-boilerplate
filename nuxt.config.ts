@@ -1,5 +1,15 @@
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui'],
+  modules: ['@nuxt/ui', '@nuxtjs/i18n'],
+  i18n: {
+    locales: [
+      { code: 'en', name: 'English', file: 'en.json', dir: 'ltr' },
+      { code: 'he', name: 'עברית', file: 'he.json', dir: 'rtl' },
+    ],
+    defaultLocale: 'en',
+    lazy: true,
+    langDir: 'i18n/locales',
+    strategy: 'no_prefix',
+  },
   devtools: { enabled: true },
   future: { compatibilityVersion: 4 },
   css: ['~/assets/css/main.css'],

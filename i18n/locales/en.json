@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "items": "Items",
+    "activity": "Activity",
+    "graph": "Graph",
+    "demos": "Demos",
+    "settings": "Settings",
+    "admin": "Admin"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "logout": "Sign out",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "or": "or",
+    "forgotPassword": "Forgot password?"
+  },
+  "common": {
+    "search": "Search",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "loading": "Loading...",
+    "noResults": "No results found"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome to Nuxt Boilerplate",
+    "quickActions": "Quick Actions"
+  },
+  "items": {
+    "title": "Items",
+    "newItem": "New Item",
+    "noItems": "No items yet",
+    "createFirst": "Create your first item to get started."
+  }
+}
