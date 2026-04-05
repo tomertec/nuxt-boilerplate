@@ -79,6 +79,13 @@ async function handleLogin() {
           block
           @click="navigateTo('/api/auth/google', { external: true })"
         />
+        <UButton
+          label="Continue with Microsoft"
+          icon="i-lucide-building-2"
+          variant="soft"
+          block
+          @click="navigateTo('/api/auth/microsoft', { external: true })"
+        />
       </div>
 
       <p class="text-center text-[12px] text-label mt-6">
