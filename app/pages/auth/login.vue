@@ -60,6 +60,20 @@ async function handleLogin() {
         <UButton type="submit" label="Sign in" block :loading="loading" />
       </form>
 
+      <div class="relative my-4">
+        <div class="absolute inset-0 flex items-center"><div class="w-full" style="border-top: 1px solid var(--border-subtle);"></div></div>
+        <div class="relative flex justify-center"><span class="px-2 text-[11px]" style="background: var(--surface-base); color: var(--text-disabled);">or</span></div>
+      </div>
+      <div class="space-y-2">
+        <UButton
+          label="Continue with GitHub"
+          icon="i-lucide-github"
+          variant="soft"
+          block
+          @click="navigateTo('/api/auth/github', { external: true })"
+        />
+      </div>
+
       <p class="text-center text-[12px] text-label mt-6">
         Don't have an account?
         <NuxtLink to="/auth/register" class="font-medium" style="color: var(--accent);">Sign up</NuxtLink>
