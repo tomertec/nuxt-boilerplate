@@ -5,6 +5,7 @@ interface User {
   name: string
   email: string
   password: string
+  role: string
 }
 
 export default defineEventHandler(async (event) => {
@@ -31,13 +32,14 @@ export default defineEventHandler(async (event) => {
     name,
     email,
     password,
+    role: users.length === 0 ? 'admin' : 'editor',
   }
 
   users.push(user)
   await writeDb('users.json', users)
 
   const session = await useSession(event, { password: (useRuntimeConfig() as any).session.password })
-  await session.update({ userId: user.id, name: user.name, email: user.email })
+  await session.update({ userId: user.id, name: user.name, email: user.email, role: user.role })
   await logActivity({ action: 'user.register', subject: user.name, userId: user.id, userName: user.name })
 
   return { user: { id: user.id, name: user.name, email: user.email } }

@@ -8,6 +8,7 @@ export default defineEventHandler(async (event) => {
       id: session.data.userId,
       name: session.data.name,
       email: session.data.email,
+      role: session.data.role || 'editor',
     },
   }
 })

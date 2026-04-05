@@ -59,3 +59,5 @@ export interface ActivityEvent {
   userName?: string
   createdAt: string
 }
+
+export type UserRole = 'admin' | 'editor' | 'viewer'
