@@ -15,9 +15,18 @@ const shortcuts = [
   <UModal v-model:open="open">
     <template #content>
       <div style="background: var(--surface-overlay);">
-        <div class="px-4 py-3 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
-          <span class="text-[14px] font-semibold" style="color: var(--text-primary);">Keyboard Shortcuts</span>
-          <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: var(--badge-subtle-bg); color: var(--text-disabled);">ESC</kbd>
+        <div
+          class="px-4 py-3 flex items-center justify-between"
+          style="border-bottom: 1px solid var(--border-subtle);"
+        >
+          <span
+            class="text-[14px] font-semibold"
+            style="color: var(--text-primary);"
+          >Keyboard Shortcuts</span>
+          <kbd
+            class="text-[10px] font-mono px-1.5 py-0.5 rounded"
+            style="background: var(--badge-subtle-bg); color: var(--text-disabled);"
+          >ESC</kbd>
         </div>
         <div class="p-2">
           <div
@@ -25,7 +34,10 @@ const shortcuts = [
             :key="shortcut.description"
             class="flex items-center justify-between px-3 py-2"
           >
-            <span class="text-[13px]" style="color: var(--text-secondary);">{{ shortcut.description }}</span>
+            <span
+              class="text-[13px]"
+              style="color: var(--text-secondary);"
+            >{{ shortcut.description }}</span>
             <div class="flex gap-1">
               <kbd
                 v-for="key in shortcut.keys"

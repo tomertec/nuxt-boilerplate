@@ -2,7 +2,7 @@ import { db, schema } from '~~/server/db'
 import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
-  const { token, password } = await readBody<{ token: string; password: string }>(event)
+  const { token, password } = await readBody<{ token: string, password: string }>(event)
 
   if (!token || !password) {
     throw createError({ statusCode: 400, statusMessage: 'Token and password are required' })
@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Invalid or expired reset token' })
   }
 
-  await db.update(schema.users).set({ password }).where(eq(schema.users.email, entry.email))
+  await db.update(schema.users).set({ password: await hashPassword(password) }).where(eq(schema.users.email, entry.email))
   resetTokens.delete(token)
 
   return { ok: true }

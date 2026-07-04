@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
     id: crypto.randomUUID(),
     name,
     email,
-    password,
+    password: await hashPassword(password),
     role: allUsers.length === 0 ? 'admin' : 'editor',
     createdAt: new Date().toISOString(),
   }).returning()

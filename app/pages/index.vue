@@ -28,9 +28,9 @@ function animateCounter(target: number) {
 }
 
 type StatsResponse = {
-  items: { total: number; active: number; archived: number }
-  notifications: { total: number; unread: number }
-  itemsByDay: { labels: string[]; data: number[] }
+  items: { total: number, active: number, archived: number }
+  notifications: { total: number, unread: number }
+  itemsByDay: { labels: string[], data: number[] }
 }
 
 const stats = ref<StatsResponse | null>(null)
@@ -46,7 +46,7 @@ onMounted(async () => {
   nextTick(() => animateCounter(items.value.length))
 })
 
-watch(() => items.value.length, (v) => animateCounter(v))
+watch(() => items.value.length, v => animateCounter(v))
 
 const statItems = computed(() => [
   { to: '/items', count: stats.value?.items.total ?? animatedItemCount.value, label: 'Items', icon: 'i-lucide-box' },
@@ -87,8 +87,15 @@ const quickActions = [
 
     <div class="px-6 py-5 stagger-section space-y-5">
       <!-- Skeleton stat cards -->
-      <div v-if="loading" class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div v-for="n in 4" :key="n" class="rounded-xl p-5 bg-card animate-pulse">
+      <div
+        v-if="loading"
+        class="grid grid-cols-2 md:grid-cols-4 gap-3"
+      >
+        <div
+          v-for="n in 4"
+          :key="n"
+          class="rounded-xl p-5 bg-card animate-pulse"
+        >
           <div class="flex items-center gap-2 mb-3">
             <div class="size-4 rounded skeleton-shine" />
             <div class="h-3 w-16 rounded skeleton-shine" />
@@ -98,7 +105,10 @@ const quickActions = [
       </div>
 
       <!-- Stat cards -->
-      <div v-else class="grid grid-cols-2 md:grid-cols-4 gap-3 ambient-glow overflow-hidden">
+      <div
+        v-else
+        class="grid grid-cols-2 md:grid-cols-4 gap-3 ambient-glow overflow-hidden"
+      >
         <NuxtLink
           v-for="item in statItems"
           :key="item.label"
@@ -126,24 +136,36 @@ const quickActions = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <!-- Items This Week -->
         <div class="bg-card rounded-xl p-5">
-          <h2 class="text-section-title mb-4">Items This Week</h2>
+          <h2 class="text-section-title mb-4">
+            Items This Week
+          </h2>
           <div class="h-40">
-            <DashboardChart type="line" :data="lineData" />
+            <DashboardChart
+              type="line"
+              :data="lineData"
+            />
           </div>
         </div>
 
         <!-- Item Status -->
         <div class="bg-card rounded-xl p-5">
-          <h2 class="text-section-title mb-4">Item Status</h2>
+          <h2 class="text-section-title mb-4">
+            Item Status
+          </h2>
           <div class="h-40">
-            <DashboardChart type="doughnut" :data="doughnutData" />
+            <DashboardChart
+              type="doughnut"
+              :data="doughnutData"
+            />
           </div>
         </div>
       </div>
 
       <!-- Quick actions -->
       <div class="space-y-2">
-        <h2 class="text-section-title px-1">Quick Actions</h2>
+        <h2 class="text-section-title px-1">
+          Quick Actions
+        </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <NuxtLink
             v-for="action in quickActions"
@@ -156,10 +178,17 @@ const quickActions = [
                 class="size-8 rounded-lg flex items-center justify-center shrink-0"
                 style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
               >
-                <UIcon :name="action.icon" class="size-4" style="color: var(--accent);" />
+                <UIcon
+                  :name="action.icon"
+                  class="size-4"
+                  style="color: var(--accent);"
+                />
               </div>
               <div class="flex-1 min-w-0">
-                <div class="text-[13px] font-medium" style="color: var(--text-primary);">{{ action.label }}</div>
+                <div
+                  class="text-[13px] font-medium"
+                  style="color: var(--text-primary);"
+                >{{ action.label }}</div>
                 <div class="text-[11px] text-label">{{ action.description }}</div>
               </div>
               <UIcon
@@ -173,7 +202,9 @@ const quickActions = [
 
       <!-- Welcome card -->
       <div class="rounded-xl p-6 bg-card">
-        <h2 class="text-section-title mb-2">Welcome to Nuxt Boilerplate</h2>
+        <h2 class="text-section-title mb-2">
+          Welcome to Nuxt Boilerplate
+        </h2>
         <p class="text-[13px] text-body leading-relaxed">
           This starter template comes pre-wired with Nuxt 3, Nuxt UI v3, VueFlow, Tailwind CSS, and Bun.
           Explore the sidebar to see example pages for CRUD operations, graph visualization, and theme customization.

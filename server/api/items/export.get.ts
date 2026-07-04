@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
   if (format === 'csv') {
     const header = 'id,title,description,status,createdAt'
     const rows = items.map(i =>
-      `"${i.id}","${i.title.replace(/"/g, '""')}","${(i.description || '').replace(/"/g, '""')}","${i.status}","${i.createdAt}"`
+      `"${i.id}","${i.title.replace(/"/g, '""')}","${(i.description || '').replace(/"/g, '""')}","${i.status}","${i.createdAt}"`,
     )
     setResponseHeader(event, 'Content-Type', 'text/csv')
     setResponseHeader(event, 'Content-Disposition', 'attachment; filename="items.csv"')

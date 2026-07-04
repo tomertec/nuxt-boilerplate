@@ -12,9 +12,17 @@ const src = computed(() => colorMode.value === 'dark' ? props.dark : props.light
 
 <template>
   <ClientOnly>
-    <img :src="src" :alt="alt" :class="$props.class" />
+    <img
+      :src="src"
+      :alt="alt"
+      :class="$props.class"
+    >
     <template #fallback>
-      <img :src="light" :alt="alt" :class="$props.class" />
+      <img
+        :src="light"
+        :alt="alt"
+        :class="$props.class"
+      >
     </template>
   </ClientOnly>
 </template>

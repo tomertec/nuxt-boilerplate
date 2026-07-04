@@ -1,0 +1,17 @@
+{
+  "name": "Nuxt Boilerplate",
+  "short_name": "Nuxt BP",
+  "description": "A premium Nuxt 3 boilerplate with Nuxt UI, theming, auth, and a SQLite data layer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}

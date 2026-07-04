@@ -1,7 +1,7 @@
 import { db, schema } from '~~/server/db'
 
 export default defineEventHandler(async (event) => {
-  const body = await readBody<{ title?: string; description?: string; type?: string }>(event)
+  const body = await readBody<{ title?: string, description?: string, type?: string }>(event)
 
   const [notification] = await db.insert(schema.notifications).values({
     id: crypto.randomUUID(),

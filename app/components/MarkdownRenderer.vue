@@ -11,7 +11,10 @@ const html = computed(() => {
 </script>
 
 <template>
-  <div class="prose-custom" v-html="html" />
+  <div
+    class="prose-custom"
+    v-html="html"
+  />
 </template>
 
 <style scoped>

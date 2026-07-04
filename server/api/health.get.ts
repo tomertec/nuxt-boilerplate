@@ -8,7 +8,8 @@ export default defineEventHandler(async () => {
   try {
     db.run(sql`SELECT 1`)
     dbOk = true
-  } catch {}
+  }
+  catch { /* db not reachable */ }
 
   return {
     status: dbOk ? 'healthy' : 'degraded',

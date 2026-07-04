@@ -31,18 +31,33 @@ function onSelect(e: Event) {
     @drop.prevent="onDrop"
     @click="fileInput?.click()"
   >
-    <input ref="fileInput" type="file" multiple class="hidden" @change="onSelect" />
+    <input
+      ref="fileInput"
+      type="file"
+      multiple
+      class="hidden"
+      @change="onSelect"
+    >
     <div class="flex flex-col items-center gap-2">
       <div
         class="size-10 rounded-xl flex items-center justify-center"
         style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
       >
-        <UIcon name="i-lucide-upload-cloud" class="size-5" style="color: var(--accent);" />
+        <UIcon
+          name="i-lucide-upload-cloud"
+          class="size-5"
+          style="color: var(--accent);"
+        />
       </div>
-      <p class="text-[13px] font-medium" style="color: var(--text-primary);">
+      <p
+        class="text-[13px] font-medium"
+        style="color: var(--text-primary);"
+      >
         {{ dragging ? 'Drop files here' : 'Drag & drop files or click to browse' }}
       </p>
-      <p class="text-[11px] text-label">Any file type accepted</p>
+      <p class="text-[11px] text-label">
+        Any file type accepted
+      </p>
     </div>
   </div>
 </template>

@@ -1,5 +1,4 @@
 import { db, schema } from '~~/server/db'
-import { eq } from 'drizzle-orm'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody<any[]>(event)

@@ -1,11 +1,4 @@
 <script setup lang="ts">
-useSeoMeta({
-  title: 'Graph — Nuxt Boilerplate',
-  ogTitle: 'Graph — Nuxt Boilerplate',
-  description: 'Interactive graph visualization with VueFlow.',
-  ogDescription: 'Interactive graph visualization with VueFlow.',
-})
-
 import { VueFlow } from '@vue-flow/core'
 import { Controls } from '@vue-flow/controls'
 import { MiniMap } from '@vue-flow/minimap'
@@ -13,6 +6,13 @@ import '@vue-flow/core/dist/style.css'
 import '@vue-flow/core/dist/theme-default.css'
 import '@vue-flow/controls/dist/style.css'
 import '@vue-flow/minimap/dist/style.css'
+
+useSeoMeta({
+  title: 'Graph — Nuxt Boilerplate',
+  ogTitle: 'Graph — Nuxt Boilerplate',
+  description: 'Interactive graph visualization with VueFlow.',
+  ogDescription: 'Interactive graph visualization with VueFlow.',
+})
 
 const showLegend = ref(true)
 
@@ -120,26 +120,28 @@ function onNodeMouseEnter(event: any) {
 
     // Build connected set
     const connected = new Set<string>([node.id])
-    edges.value.forEach(e => {
+    edges.value.forEach((e) => {
       if (e.source === node.id) connected.add(e.target)
       if (e.target === node.id) connected.add(e.source)
     })
 
-    el.querySelectorAll('.vue-flow__node').forEach(nodeEl => {
+    el.querySelectorAll('.vue-flow__node').forEach((nodeEl) => {
       const id = nodeEl.getAttribute('data-id')
       if (id && connected.has(id)) {
         nodeEl.classList.add('graph-highlighted')
-      } else {
+      }
+      else {
         nodeEl.classList.remove('graph-highlighted')
       }
     })
 
-    el.querySelectorAll('.vue-flow__edge').forEach(edgeEl => {
+    el.querySelectorAll('.vue-flow__edge').forEach((edgeEl) => {
       const id = edgeEl.getAttribute('data-id')
       const edge = edges.value.find(e => e.id === id)
       if (edge && (edge.source === node.id || edge.target === node.id)) {
         edgeEl.classList.add('graph-edge-highlighted')
-      } else {
+      }
+      else {
         edgeEl.classList.remove('graph-edge-highlighted')
       }
     })
@@ -163,11 +165,19 @@ function onNodeMouseLeave() {
       class="absolute top-0 left-0 right-0 z-10 h-14 flex items-center gap-3 px-6"
       style="background: color-mix(in srgb, var(--surface-base) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle);"
     >
-      <h1 class="text-page-title flex-1">Graph</h1>
-      <span class="font-mono text-[11px]" style="color: var(--text-disabled);">
+      <h1 class="text-page-title flex-1">
+        Graph
+      </h1>
+      <span
+        class="font-mono text-[11px]"
+        style="color: var(--text-disabled);"
+      >
         {{ nodes.filter(n => n.type !== 'columnHeader').length }} nodes
       </span>
-      <span class="font-mono text-[11px]" style="color: var(--text-disabled);">
+      <span
+        class="font-mono text-[11px]"
+        style="color: var(--text-disabled);"
+      >
         {{ edges.length }} edges
       </span>
       <button
@@ -179,7 +189,11 @@ function onNodeMouseLeave() {
       </button>
     </div>
 
-    <div ref="graphCanvasRef" class="flex-1 graph-canvas" style="padding-top: 56px;">
+    <div
+      ref="graphCanvasRef"
+      class="flex-1 graph-canvas"
+      style="padding-top: 56px;"
+    >
       <VueFlow
         :nodes="nodes"
         :edges="edges"
@@ -199,22 +213,42 @@ function onNodeMouseLeave() {
 
         <!-- Custom node -->
         <template #node-custom="{ data }">
-          <div class="graph-node" :style="{ borderColor: data.color + '30' }">
+          <div
+            class="graph-node"
+            :style="{ borderColor: data.color + '30' }"
+          >
             <div class="flex items-center gap-2">
-              <div class="size-2.5 rounded-full shrink-0" :style="{ background: data.color }" />
-              <UIcon :name="data.icon" class="size-3.5 shrink-0" :style="{ color: data.color }" />
-              <span class="font-mono text-[11px] font-medium truncate" style="color: var(--text-primary);">
+              <div
+                class="size-2.5 rounded-full shrink-0"
+                :style="{ background: data.color }"
+              />
+              <UIcon
+                :name="data.icon"
+                class="size-3.5 shrink-0"
+                :style="{ color: data.color }"
+              />
+              <span
+                class="font-mono text-[11px] font-medium truncate"
+                style="color: var(--text-primary);"
+              >
                 {{ data.label }}
               </span>
             </div>
-            <div v-if="data.description" class="text-[10px] mt-1 truncate" style="color: var(--text-tertiary);">
+            <div
+              v-if="data.description"
+              class="text-[10px] mt-1 truncate"
+              style="color: var(--text-tertiary);"
+            >
               {{ data.description }}
             </div>
           </div>
         </template>
 
         <Controls position="bottom-right" />
-        <MiniMap position="top-right" :style="{ marginTop: '64px' }" />
+        <MiniMap
+          position="top-right"
+          :style="{ marginTop: '64px' }"
+        />
       </VueFlow>
 
       <!-- Legend -->
@@ -224,21 +258,42 @@ function onNodeMouseLeave() {
           class="absolute bottom-4 left-4 z-10 rounded-lg p-3 text-[11px] space-y-2"
           style="background: color-mix(in srgb, var(--surface-base) 92%, transparent); backdrop-filter: blur(12px); border: 1px solid var(--border-default);"
         >
-          <div class="font-mono font-semibold mb-2" style="color: var(--text-secondary);">Legend</div>
-          <div v-for="cat in categories" :key="cat.type" class="flex items-center gap-2">
-            <div class="size-2.5 rounded-full" :style="{ background: cat.color }" />
+          <div
+            class="font-mono font-semibold mb-2"
+            style="color: var(--text-secondary);"
+          >
+            Legend
+          </div>
+          <div
+            v-for="cat in categories"
+            :key="cat.type"
+            class="flex items-center gap-2"
+          >
+            <div
+              class="size-2.5 rounded-full"
+              :style="{ background: cat.color }"
+            />
             <span style="color: var(--text-tertiary);">{{ cat.label }}</span>
           </div>
-          <hr style="border-color: var(--border-subtle);" />
+          <hr style="border-color: var(--border-subtle);">
           <div class="flex items-center gap-2">
-            <div class="w-5 h-[2px] rounded-full" style="background: #6366f1;" />
+            <div
+              class="w-5 h-[2px] rounded-full"
+              style="background: #6366f1;"
+            />
             <span style="color: var(--text-tertiary);">Animated = active flow</span>
           </div>
           <div class="flex items-center gap-2">
-            <div class="w-5 h-[1px] rounded-full" style="background: var(--text-disabled);" />
+            <div
+              class="w-5 h-[1px] rounded-full"
+              style="background: var(--text-disabled);"
+            />
             <span style="color: var(--text-tertiary);">Static = reference</span>
           </div>
-          <div class="mt-1" style="color: var(--text-disabled);">
+          <div
+            class="mt-1"
+            style="color: var(--text-disabled);"
+          >
             Hover a node to highlight connections
           </div>
         </div>

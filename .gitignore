@@ -4,12 +4,26 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Package manager
 bun.lockb
+
+# Runtime data (SQLite DB, uploads, stale JSON stores)
 data/uploads/
 data/sqlite.db
 data/sqlite.db-wal
 data/sqlite.db-shm
+data/*.json
+
+# Test artifacts
 test-results/
 playwright-report/
+
+# Local-only docs
 CLAUDE.md
 docs/plans/

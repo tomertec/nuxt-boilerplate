@@ -9,7 +9,10 @@ const is404 = computed(() => props.error.statusCode === 404)
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center" style="background: var(--surface-base);">
+  <div
+    class="min-h-screen flex items-center justify-center"
+    style="background: var(--surface-base);"
+  >
     <div class="text-center max-w-md px-6">
       <div class="empty-illustration empty-float mb-6 inline-flex">
         <div
@@ -23,7 +26,10 @@ const is404 = computed(() => props.error.statusCode === 404)
           />
         </div>
       </div>
-      <div class="stat-number mb-2" style="color: var(--accent);">
+      <div
+        class="stat-number mb-2"
+        style="color: var(--accent);"
+      >
         {{ error.statusCode }}
       </div>
       <h1 class="text-page-title mb-3">

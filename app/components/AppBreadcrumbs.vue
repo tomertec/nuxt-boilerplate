@@ -21,8 +21,9 @@ const crumbs = computed<Crumb[]>(() => {
     result.push({ label, to: path })
   }
 
-  if (result.length > 1) {
-    delete result[result.length - 1].to
+  const last = result[result.length - 1]
+  if (result.length > 1 && last) {
+    delete last.to
   }
 
   return result
@@ -30,8 +31,15 @@ const crumbs = computed<Crumb[]>(() => {
 </script>
 
 <template>
-  <nav v-if="crumbs.length > 1" class="flex items-center gap-1 text-[11px]" style="color: var(--text-disabled);">
-    <template v-for="(crumb, i) in crumbs" :key="i">
+  <nav
+    v-if="crumbs.length > 1"
+    class="flex items-center gap-1 text-[11px]"
+    style="color: var(--text-disabled);"
+  >
+    <template
+      v-for="(crumb, i) in crumbs"
+      :key="i"
+    >
       <NuxtLink
         v-if="crumb.to"
         :to="crumb.to"
@@ -40,11 +48,22 @@ const crumbs = computed<Crumb[]>(() => {
         @mouseenter="($event.currentTarget as HTMLElement).style.color = 'var(--text-secondary)'"
         @mouseleave="($event.currentTarget as HTMLElement).style.color = 'var(--text-disabled)'"
       >
-        <UIcon v-if="crumb.icon" :name="crumb.icon" class="size-3" />
+        <UIcon
+          v-if="crumb.icon"
+          :name="crumb.icon"
+          class="size-3"
+        />
         <span>{{ crumb.label }}</span>
       </NuxtLink>
-      <span v-else style="color: var(--text-tertiary);">{{ crumb.label }}</span>
-      <UIcon v-if="i < crumbs.length - 1" name="i-lucide-chevron-right" class="size-3" />
+      <span
+        v-else
+        style="color: var(--text-tertiary);"
+      >{{ crumb.label }}</span>
+      <UIcon
+        v-if="i < crumbs.length - 1"
+        name="i-lucide-chevron-right"
+        class="size-3"
+      />
     </template>
   </nav>
 </template>

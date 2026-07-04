@@ -55,8 +55,15 @@ onMounted(async () => {
   <div>
     <PageHeader title="Activity" />
     <div class="px-6 py-5 max-w-2xl">
-      <div v-if="loading" class="space-y-4">
-        <div v-for="n in 5" :key="n" class="flex gap-3 animate-pulse">
+      <div
+        v-if="loading"
+        class="space-y-4"
+      >
+        <div
+          v-for="n in 5"
+          :key="n"
+          class="flex gap-3 animate-pulse"
+        >
           <div class="size-8 rounded-full skeleton-shine shrink-0" />
           <div class="flex-1 space-y-2">
             <div class="h-3 w-32 rounded skeleton-shine" />
@@ -65,33 +72,69 @@ onMounted(async () => {
         </div>
       </div>
 
-      <div v-else-if="!events.length" class="flex flex-col items-center justify-center py-16">
-        <UIcon name="i-lucide-activity" class="size-10 mb-3" style="color: var(--text-disabled);" />
-        <p class="text-[13px]" style="color: var(--text-disabled);">No activity yet</p>
+      <div
+        v-else-if="!events.length"
+        class="flex flex-col items-center justify-center py-16"
+      >
+        <UIcon
+          name="i-lucide-activity"
+          class="size-10 mb-3"
+          style="color: var(--text-disabled);"
+        />
+        <p
+          class="text-[13px]"
+          style="color: var(--text-disabled);"
+        >
+          No activity yet
+        </p>
       </div>
 
-      <div v-else class="relative">
+      <div
+        v-else
+        class="relative"
+      >
         <!-- Timeline line -->
-        <div class="absolute left-4 top-0 bottom-0 w-px" style="background: var(--border-subtle);" />
+        <div
+          class="absolute left-4 top-0 bottom-0 w-px"
+          style="background: var(--border-subtle);"
+        />
 
-        <div v-for="event in events" :key="event.id" class="relative flex gap-4 pb-6">
+        <div
+          v-for="event in events"
+          :key="event.id"
+          class="relative flex gap-4 pb-6"
+        >
           <!-- Icon -->
           <div
             class="size-8 rounded-full flex items-center justify-center shrink-0 z-10"
             :style="{ background: 'var(--surface-base)', border: '2px solid ' + (colorMap[event.action] || 'var(--border-default)') }"
           >
-            <UIcon :name="iconMap[event.action] || 'i-lucide-circle'" class="size-3.5" :style="{ color: colorMap[event.action] || 'var(--text-tertiary)' }" />
+            <UIcon
+              :name="iconMap[event.action] || 'i-lucide-circle'"
+              class="size-3.5"
+              :style="{ color: colorMap[event.action] || 'var(--text-tertiary)' }"
+            />
           </div>
           <!-- Content -->
           <div class="flex-1 min-w-0 pt-1">
-            <div class="text-[13px]" style="color: var(--text-primary);">
+            <div
+              class="text-[13px]"
+              style="color: var(--text-primary);"
+            >
               <span class="font-medium">{{ labelMap[event.action] || event.action }}</span>
               <span style="color: var(--text-tertiary);"> — {{ event.subject }}</span>
             </div>
-            <div v-if="event.userName" class="text-[11px] mt-0.5" style="color: var(--text-disabled);">
+            <div
+              v-if="event.userName"
+              class="text-[11px] mt-0.5"
+              style="color: var(--text-disabled);"
+            >
               by {{ event.userName }}
             </div>
-            <div class="text-[11px] mt-0.5" style="color: var(--text-disabled);">
+            <div
+              class="text-[11px] mt-0.5"
+              style="color: var(--text-disabled);"
+            >
               {{ timeAgo(event.createdAt) }}
             </div>
           </div>

@@ -36,7 +36,8 @@ async function fetchPage() {
         search: search.value || undefined,
       },
     })
-  } finally {
+  }
+  finally {
     loading.value = false
   }
 }
@@ -44,7 +45,8 @@ async function fetchPage() {
 function handleSort(column: string) {
   if (sortBy.value === column) {
     sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc'
-  } else {
+  }
+  else {
     sortBy.value = column
     sortOrder.value = 'asc'
   }
@@ -83,7 +85,12 @@ const columns = [
   <div>
     <PageHeader title="Items Table">
       <NuxtLink to="/items">
-        <UButton label="Card View" icon="i-lucide-layout-grid" size="sm" variant="ghost" />
+        <UButton
+          label="Card View"
+          icon="i-lucide-layout-grid"
+          size="sm"
+          variant="ghost"
+        />
       </NuxtLink>
     </PageHeader>
 
@@ -93,10 +100,13 @@ const columns = [
         v-model="search"
         class="field-search"
         placeholder="Search items..."
-      />
+      >
 
       <!-- Table -->
-      <div class="rounded-xl overflow-hidden" style="border: 1px solid var(--border-subtle);">
+      <div
+        class="rounded-xl overflow-hidden"
+        style="border: 1px solid var(--border-subtle);"
+      >
         <table class="w-full text-[13px]">
           <thead>
             <tr style="background: var(--surface-raised); border-bottom: 1px solid var(--border-subtle);">
@@ -110,19 +120,35 @@ const columns = [
               >
                 <div class="flex items-center gap-1.5">
                   {{ col.label }}
-                  <UIcon v-if="col.sortable" :name="sortIcon(col.key)" class="size-3.5" style="color: var(--text-disabled);" />
+                  <UIcon
+                    v-if="col.sortable"
+                    :name="sortIcon(col.key)"
+                    class="size-3.5"
+                    style="color: var(--text-disabled);"
+                  />
                 </div>
               </th>
             </tr>
           </thead>
           <tbody>
             <tr v-if="loading">
-              <td :colspan="columns.length" class="px-4 py-12 text-center">
-                <UIcon name="i-lucide-loader-2" class="size-5 animate-spin" style="color: var(--text-disabled);" />
+              <td
+                :colspan="columns.length"
+                class="px-4 py-12 text-center"
+              >
+                <UIcon
+                  name="i-lucide-loader-2"
+                  class="size-5 animate-spin"
+                  style="color: var(--text-disabled);"
+                />
               </td>
             </tr>
             <tr v-else-if="!result.data.length">
-              <td :colspan="columns.length" class="px-4 py-12 text-center text-[12px]" style="color: var(--text-disabled);">
+              <td
+                :colspan="columns.length"
+                class="px-4 py-12 text-center text-[12px]"
+                style="color: var(--text-disabled);"
+              >
                 No items found
               </td>
             </tr>
@@ -136,11 +162,18 @@ const columns = [
                 @mouseleave="($event.currentTarget as HTMLElement).style.background = 'transparent'"
               >
                 <td class="px-4 py-3">
-                  <NuxtLink :to="`/items/${item.id}`" class="font-medium" style="color: var(--accent);">
+                  <NuxtLink
+                    :to="`/items/${item.id}`"
+                    class="font-medium"
+                    style="color: var(--accent);"
+                  >
                     {{ item.title }}
                   </NuxtLink>
                 </td>
-                <td class="px-4 py-3 truncate max-w-xs" style="color: var(--text-secondary);">
+                <td
+                  class="px-4 py-3 truncate max-w-xs"
+                  style="color: var(--text-secondary);"
+                >
                   {{ item.description || '—' }}
                 </td>
                 <td class="px-4 py-3">
@@ -154,7 +187,10 @@ const columns = [
                     {{ item.status }}
                   </span>
                 </td>
-                <td class="px-4 py-3 text-[12px] font-mono" style="color: var(--text-tertiary);">
+                <td
+                  class="px-4 py-3 text-[12px] font-mono"
+                  style="color: var(--text-tertiary);"
+                >
                   {{ new Date(item.createdAt).toLocaleDateString() }}
                 </td>
               </tr>
@@ -164,8 +200,14 @@ const columns = [
       </div>
 
       <!-- Pagination -->
-      <div v-if="result.totalPages > 1" class="flex items-center justify-between">
-        <span class="text-[12px]" style="color: var(--text-tertiary);">
+      <div
+        v-if="result.totalPages > 1"
+        class="flex items-center justify-between"
+      >
+        <span
+          class="text-[12px]"
+          style="color: var(--text-tertiary);"
+        >
           {{ (result.page - 1) * result.perPage + 1 }}–{{ Math.min(result.page * result.perPage, result.total) }}
           of {{ result.total }}
         </span>
@@ -175,15 +217,18 @@ const columns = [
             size="xs"
             variant="ghost"
             :disabled="page <= 1"
-            @click="page--"
+            @click="() => { page-- }"
           />
-          <template v-for="p in result.totalPages" :key="p">
+          <template
+            v-for="p in result.totalPages"
+            :key="p"
+          >
             <UButton
               v-if="p === 1 || p === result.totalPages || Math.abs(p - page) <= 1"
               :label="String(p)"
               size="xs"
               :variant="p === page ? 'solid' : 'ghost'"
-              @click="page = p"
+              @click="() => { page = p }"
             />
             <span
               v-else-if="p === 2 || p === result.totalPages - 1"
@@ -196,7 +241,7 @@ const columns = [
             size="xs"
             variant="ghost"
             :disabled="page >= result.totalPages"
-            @click="page++"
+            @click="() => { page++ }"
           />
         </div>
       </div>

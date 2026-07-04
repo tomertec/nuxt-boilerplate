@@ -5,13 +5,13 @@ export default defineConfig({
   timeout: 30_000,
   retries: 0,
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:4000',
     headless: true,
   },
   webServer: {
     command: 'bun run dev',
-    port: 3000,
+    port: 4000,
     reuseExistingServer: true,
-    timeout: 60_000,
+    timeout: 120_000,
   },
 })

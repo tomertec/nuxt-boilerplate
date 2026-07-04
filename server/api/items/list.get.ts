@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
   // Search filter
   if (search) {
     allItems = allItems.filter(i =>
-      i.title.toLowerCase().includes(search) || i.description.toLowerCase().includes(search)
+      i.title.toLowerCase().includes(search) || i.description.toLowerCase().includes(search),
     )
   }
 

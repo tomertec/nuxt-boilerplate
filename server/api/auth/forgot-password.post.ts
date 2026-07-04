@@ -16,11 +16,14 @@ export default defineEventHandler(async (event) => {
 
   const resetUrl = getRequestURL(event).origin + `/auth/reset-password?token=${token}`
 
-  await sendEmail(
+  const sent = await sendEmail(
     email,
     'Reset your password',
-    `<p>Click the link below to reset your password:</p><p><a href="${resetUrl}">${resetUrl}</a></p><p>This link expires in 1 hour.</p>`
+    `<p>Click the link below to reset your password:</p><p><a href="${resetUrl}">${resetUrl}</a></p><p>This link expires in 1 hour.</p>`,
   )
+
+  // In dev (no email provider configured) surface the link so the flow is usable
+  if (!sent) console.info(`[auth] Password reset link for ${email}: ${resetUrl}`)
 
   return { ok: true }
 })

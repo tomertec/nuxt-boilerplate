@@ -12,7 +12,10 @@ defineProps<{
     class="block rounded-xl p-4 focus-ring hover-card bg-card group stagger-item"
   >
     <div class="flex items-start justify-between gap-3 mb-2">
-      <h3 class="text-[14px] font-medium truncate" style="color: var(--text-primary);">
+      <h3
+        class="text-[14px] font-medium truncate"
+        style="color: var(--text-primary);"
+      >
         {{ item.title }}
       </h3>
       <span
@@ -22,7 +25,10 @@ defineProps<{
         {{ item.status }}
       </span>
     </div>
-    <p v-if="item.description" class="text-[12px] text-body line-clamp-2 mb-3">
+    <p
+      v-if="item.description"
+      class="text-[12px] text-body line-clamp-2 mb-3"
+    >
       {{ item.description }}
     </p>
     <div class="flex items-center justify-between">

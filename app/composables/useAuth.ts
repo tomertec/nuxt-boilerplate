@@ -14,7 +14,8 @@ export function useAuth() {
     try {
       const res = await $fetch<{ user: AuthUser | null }>('/api/auth/me')
       user.value = res.user
-    } catch {
+    }
+    catch {
       user.value = null
     }
   }
@@ -28,7 +29,8 @@ export function useAuth() {
       })
       user.value = res.user
       navigateTo('/')
-    } finally {
+    }
+    finally {
       loading.value = false
     }
   }
@@ -42,7 +44,8 @@ export function useAuth() {
       })
       user.value = res.user
       navigateTo('/')
-    } finally {
+    }
+    finally {
       loading.value = false
     }
   }

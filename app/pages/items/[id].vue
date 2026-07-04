@@ -30,7 +30,8 @@ onMounted(async () => {
   const found = items.value.find(i => i.id === itemId)
   if (found) {
     item.value = { ...found }
-  } else {
+  }
+  else {
     router.push('/items')
   }
 })
@@ -59,7 +60,8 @@ async function handleSave() {
       status: item.value.status,
     })
     toast.add({ title: 'Item saved', color: 'success' })
-  } finally {
+  }
+  finally {
     saving.value = false
   }
 }
@@ -70,7 +72,8 @@ async function handleDelete() {
     await remove(itemId)
     toast.add({ title: 'Item deleted', color: 'success' })
     router.push('/items')
-  } finally {
+  }
+  finally {
     deleting.value = false
   }
 }
@@ -84,7 +87,7 @@ async function handleDelete() {
         icon="i-lucide-arrow-left"
         variant="ghost"
         size="sm"
-        @click="router.push('/items')"
+        @click="() => { router.push('/items') }"
       />
       <UButton
         v-if="canEdit()"
@@ -93,7 +96,7 @@ async function handleDelete() {
         variant="ghost"
         size="sm"
         color="error"
-        @click="showDeleteConfirm = true"
+        @click="() => { showDeleteConfirm = true }"
       />
       <UButton
         v-if="canEdit()"
@@ -108,21 +111,43 @@ async function handleDelete() {
     <div class="px-6 py-5 max-w-2xl space-y-5">
       <div class="field-group">
         <label class="field-label">Title</label>
-        <input v-model="item.title" class="field-input" />
-        <span v-if="saveErrors.title" class="text-[11px]" style="color: var(--error);">{{ saveErrors.title }}</span>
+        <input
+          v-model="item.title"
+          class="field-input"
+        >
+        <span
+          v-if="saveErrors.title"
+          class="text-[11px]"
+          style="color: var(--error);"
+        >{{ saveErrors.title }}</span>
       </div>
 
       <div class="field-group">
         <label class="field-label">Description</label>
-        <textarea v-model="item.description" class="field-textarea" rows="4" />
-        <span v-if="saveErrors.description" class="text-[11px]" style="color: var(--error);">{{ saveErrors.description }}</span>
+        <textarea
+          v-model="item.description"
+          class="field-textarea"
+          rows="4"
+        />
+        <span
+          v-if="saveErrors.description"
+          class="text-[11px]"
+          style="color: var(--error);"
+        >{{ saveErrors.description }}</span>
       </div>
 
       <div class="field-group">
         <label class="field-label">Status</label>
-        <select v-model="item.status" class="field-select">
-          <option value="active">Active</option>
-          <option value="archived">Archived</option>
+        <select
+          v-model="item.status"
+          class="field-select"
+        >
+          <option value="active">
+            Active
+          </option>
+          <option value="archived">
+            Archived
+          </option>
         </select>
       </div>
 
@@ -135,11 +160,24 @@ async function handleDelete() {
     <UModal v-model:open="showDeleteConfirm">
       <template #content>
         <div class="p-6 space-y-4">
-          <h2 class="text-section-title">Delete Item</h2>
-          <p class="text-[13px] text-body">Are you sure you want to delete "{{ item.title }}"? This cannot be undone.</p>
+          <h2 class="text-section-title">
+            Delete Item
+          </h2>
+          <p class="text-[13px] text-body">
+            Are you sure you want to delete "{{ item.title }}"? This cannot be undone.
+          </p>
           <div class="flex justify-end gap-2">
-            <UButton label="Cancel" variant="ghost" @click="showDeleteConfirm = false" />
-            <UButton label="Delete" color="error" :loading="deleting" @click="handleDelete" />
+            <UButton
+              label="Cancel"
+              variant="ghost"
+              @click="() => { showDeleteConfirm = false }"
+            />
+            <UButton
+              label="Delete"
+              color="error"
+              :loading="deleting"
+              @click="handleDelete"
+            />
           </div>
         </div>
       </template>

@@ -8,11 +8,17 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,ts,mjs,vue}": "eslint --fix"
   },
   "dependencies": {
     "@nuxt/ui": "^3",
@@ -32,9 +38,13 @@
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2",
+    "@nuxt/eslint": "^1.16.0",
     "@playwright/test": "^1.59.1",
     "@types/better-sqlite3": "^7.6.13",
     "drizzle-kit": "^0.31.10",
+    "eslint": "^10.6.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
     "typescript": "^5.7"
   }
 }

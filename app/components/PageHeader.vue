@@ -11,7 +11,9 @@ defineProps<{
   >
     <AppBreadcrumbs />
     <div class="flex items-center gap-3">
-      <h1 class="text-page-title flex-1">{{ title }}</h1>
+      <h1 class="text-page-title flex-1">
+        {{ title }}
+      </h1>
       <slot />
     </div>
   </div>

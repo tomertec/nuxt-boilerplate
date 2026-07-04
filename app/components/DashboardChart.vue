@@ -23,14 +23,18 @@ const defaultOptions = computed(() => ({
   responsive: true,
   maintainAspectRatio: false,
   plugins: { legend: { display: false }, tooltip: { enabled: true } },
-  scales: props.type === 'line' ? {
-    x: { display: false },
-    y: { display: false },
-  } : undefined,
-  elements: props.type === 'line' ? {
-    line: { tension: 0.4, borderWidth: 2 },
-    point: { radius: 0 },
-  } : undefined,
+  scales: props.type === 'line'
+    ? {
+        x: { display: false },
+        y: { display: false },
+      }
+    : undefined,
+  elements: props.type === 'line'
+    ? {
+        line: { tension: 0.4, borderWidth: 2 },
+        point: { radius: 0 },
+      }
+    : undefined,
   ...props.options,
 }))
 </script>
@@ -38,8 +42,16 @@ const defaultOptions = computed(() => ({
 <template>
   <div class="relative h-full w-full">
     <ClientOnly>
-      <Line v-if="type === 'line'" :data="data" :options="defaultOptions" />
-      <Doughnut v-else-if="type === 'doughnut'" :data="data" :options="defaultOptions" />
+      <Line
+        v-if="type === 'line'"
+        :data="data"
+        :options="defaultOptions"
+      />
+      <Doughnut
+        v-else-if="type === 'doughnut'"
+        :data="data"
+        :options="defaultOptions"
+      />
     </ClientOnly>
   </div>
 </template>

@@ -26,6 +26,11 @@ export const notifications = sqliteTable('notifications', {
   createdAt: text('created_at').notNull(),
 })
 
+export const settings = sqliteTable('settings', {
+  key: text('key').primaryKey(),
+  value: text('value', { mode: 'json' }).notNull(),
+})
+
 export const activityEvents = sqliteTable('activity_events', {
   id: text('id').primaryKey(),
   action: text('action').notNull(),

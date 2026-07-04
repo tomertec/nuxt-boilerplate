@@ -10,9 +10,11 @@ export default defineWebSocketHandler({
     const data = JSON.parse(message.text())
     if (data.type === 'increment') {
       counter++
-    } else if (data.type === 'decrement') {
+    }
+    else if (data.type === 'decrement') {
       counter = Math.max(0, counter - 1)
-    } else if (data.type === 'reset') {
+    }
+    else if (data.type === 'reset') {
       counter = 0
     }
     const payload = JSON.stringify({ type: 'counter', value: counter })

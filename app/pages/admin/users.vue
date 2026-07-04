@@ -45,9 +45,11 @@ async function handleDelete() {
     users.value = users.value.filter(u => u.id !== deleteTarget.value!.id)
     showDelete.value = false
     toast.add({ title: 'User deleted', color: 'success' })
-  } catch (e: any) {
+  }
+  catch (e: any) {
     toast.add({ title: e.data?.message || 'Failed to delete', color: 'error' })
-  } finally {
+  }
+  finally {
     deleting.value = false
   }
 }
@@ -64,11 +66,21 @@ const roles = ['viewer', 'editor', 'admin']
   <div>
     <PageHeader title="User Management" />
     <div class="px-6 py-5 max-w-3xl">
-      <div v-if="loading" class="space-y-3">
-        <div v-for="n in 3" :key="n" class="h-14 rounded-xl bg-card animate-pulse" />
+      <div
+        v-if="loading"
+        class="space-y-3"
+      >
+        <div
+          v-for="n in 3"
+          :key="n"
+          class="h-14 rounded-xl bg-card animate-pulse"
+        />
       </div>
 
-      <div v-else class="space-y-2">
+      <div
+        v-else
+        class="space-y-2"
+      >
         <div
           v-for="u in users"
           :key="u.id"
@@ -81,15 +93,31 @@ const roles = ['viewer', 'editor', 'admin']
             {{ u.name.charAt(0).toUpperCase() }}
           </div>
           <div class="flex-1 min-w-0">
-            <div class="text-[13px] font-medium" style="color: var(--text-primary);">{{ u.name }}</div>
-            <div class="text-[11px]" style="color: var(--text-tertiary);">{{ u.email }}</div>
+            <div
+              class="text-[13px] font-medium"
+              style="color: var(--text-primary);"
+            >
+              {{ u.name }}
+            </div>
+            <div
+              class="text-[11px]"
+              style="color: var(--text-tertiary);"
+            >
+              {{ u.email }}
+            </div>
           </div>
           <select
             :value="u.role"
             class="field-select text-[12px] w-24"
             @change="updateRole(u, ($event.target as HTMLSelectElement).value)"
           >
-            <option v-for="r in roles" :key="r" :value="r">{{ r }}</option>
+            <option
+              v-for="r in roles"
+              :key="r"
+              :value="r"
+            >
+              {{ r }}
+            </option>
           </select>
           <UButton
             icon="i-lucide-trash-2"
@@ -105,13 +133,24 @@ const roles = ['viewer', 'editor', 'admin']
     <UModal v-model:open="showDelete">
       <template #content>
         <div class="p-6 space-y-4">
-          <h2 class="text-section-title">Delete User</h2>
+          <h2 class="text-section-title">
+            Delete User
+          </h2>
           <p class="text-[13px] text-body">
             Are you sure you want to delete <strong>{{ deleteTarget?.name }}</strong>? This cannot be undone.
           </p>
           <div class="flex justify-end gap-2">
-            <UButton label="Cancel" variant="ghost" @click="showDelete = false" />
-            <UButton label="Delete" color="error" :loading="deleting" @click="handleDelete" />
+            <UButton
+              label="Cancel"
+              variant="ghost"
+              @click="() => { showDelete = false }"
+            />
+            <UButton
+              label="Delete"
+              color="error"
+              :loading="deleting"
+              @click="handleDelete"
+            />
           </div>
         </div>
       </template>

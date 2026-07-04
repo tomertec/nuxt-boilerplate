@@ -8,7 +8,7 @@ useSeoMeta({
 
 const {
   themeConfig, load, save,
-  setPrimary, setNeutral,
+  setPrimary, setNeutral, resetAccent,
   setSansFont, setSerifFont, setMonoFont, setTracking,
 } = useTheme()
 const toast = useToast()
@@ -21,7 +21,8 @@ async function handleSave() {
   try {
     await save()
     toast.add({ title: 'Settings saved', color: 'success' })
-  } finally {
+  }
+  finally {
     saving.value = false
   }
 }
@@ -40,14 +41,44 @@ async function handleSave() {
     </PageHeader>
 
     <div class="px-6 py-5 max-w-2xl space-y-6">
-      <!-- Theme section -->
+      <!-- Theme presets -->
       <div class="rounded-xl p-5 bg-card">
         <h2 class="text-section-title mb-4 flex items-center gap-2">
-          <UIcon name="i-lucide-palette" class="size-4" style="color: var(--accent);" />
+          <UIcon
+            name="i-lucide-palette"
+            class="size-4"
+            style="color: var(--accent);"
+          />
           Theme
         </h2>
         <p class="text-[12px] text-body mb-5">
-          Choose your primary and neutral colors. Changes apply immediately — click Save to persist.
+          Pick a full color scheme. Changes apply immediately — click Save to persist.
+        </p>
+        <ThemeGallery />
+      </div>
+
+      <!-- Accent & neutral fine-tuning -->
+      <div class="rounded-xl p-5 bg-card">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-section-title flex items-center gap-2">
+            <UIcon
+              name="i-lucide-droplet"
+              class="size-4"
+              style="color: var(--accent);"
+            />
+            Accent &amp; Neutral
+          </h2>
+          <button
+            v-if="themeConfig.primaryColor"
+            class="text-[11px] px-2 py-1 rounded-lg transition-colors focus-ring press-scale"
+            style="color: var(--text-tertiary); background: var(--input-bg); border: 1px solid var(--border-subtle);"
+            @click="resetAccent"
+          >
+            Reset to theme default
+          </button>
+        </div>
+        <p class="text-[12px] text-body mb-5">
+          Override the accent and neutral colors on top of the selected theme.
         </p>
         <ThemePicker
           :primary="themeConfig.primaryColor"
@@ -60,11 +91,18 @@ async function handleSave() {
       <!-- Typography section -->
       <div class="rounded-xl p-5 bg-card">
         <h2 class="text-section-title mb-1 flex items-center gap-2">
-          <UIcon name="i-lucide-type" class="size-4" style="color: var(--accent);" />
+          <UIcon
+            name="i-lucide-type"
+            class="size-4"
+            style="color: var(--accent);"
+          />
           Typography
         </h2>
         <p class="text-[11px] text-meta mb-5 flex items-center gap-1.5">
-          <UIcon name="i-lucide-info" class="size-3" />
+          <UIcon
+            name="i-lucide-info"
+            class="size-3"
+          />
           Custom fonts are loaded from Google Fonts. Leave empty to use defaults.
         </p>
 
@@ -74,7 +112,10 @@ async function handleSave() {
             class="text-[10px] font-semibold uppercase tracking-wider mb-3 flex items-center gap-1.5"
             style="color: var(--text-tertiary);"
           >
-            <UIcon name="i-lucide-chevron-down" class="size-3" />
+            <UIcon
+              name="i-lucide-chevron-down"
+              class="size-3"
+            />
             Font Family
           </div>
 
@@ -106,7 +147,10 @@ async function handleSave() {
             class="text-[10px] font-semibold uppercase tracking-wider mb-3 flex items-center gap-1.5"
             style="color: var(--text-tertiary);"
           >
-            <UIcon name="i-lucide-chevron-down" class="size-3" />
+            <UIcon
+              name="i-lucide-chevron-down"
+              class="size-3"
+            />
             Letter Spacing
           </div>
 
@@ -121,7 +165,7 @@ async function handleSave() {
               class="flex-1 h-1.5 rounded-full appearance-none cursor-pointer"
               style="background: var(--border-default); accent-color: var(--accent, #14b8a6);"
               @input="setTracking(Number(($event.target as HTMLInputElement).value))"
-            />
+            >
             <div class="flex items-center gap-1 shrink-0">
               <input
                 :value="themeConfig.typography.tracking"
@@ -132,8 +176,11 @@ async function handleSave() {
                 class="w-16 text-center text-[12px] font-mono py-1 px-2 rounded-lg"
                 style="background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--text-primary);"
                 @input="setTracking(Number(($event.target as HTMLInputElement).value))"
-              />
-              <span class="text-[11px] font-mono" style="color: var(--text-disabled);">em</span>
+              >
+              <span
+                class="text-[11px] font-mono"
+                style="color: var(--text-disabled);"
+              >em</span>
             </div>
           </div>
         </div>
@@ -142,7 +189,11 @@ async function handleSave() {
       <!-- App info -->
       <div class="rounded-xl p-5 bg-card">
         <h2 class="text-section-title mb-4 flex items-center gap-2">
-          <UIcon name="i-lucide-info" class="size-4" style="color: var(--accent);" />
+          <UIcon
+            name="i-lucide-info"
+            class="size-4"
+            style="color: var(--accent);"
+          />
           About
         </h2>
         <div class="space-y-2 text-[12px]">

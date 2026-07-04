@@ -5,7 +5,7 @@ const available = computed(() =>
   (locales.value as any[]).map(l => ({
     code: l.code,
     name: l.name,
-  }))
+  })),
 )
 </script>
 
@@ -15,7 +15,10 @@ const available = computed(() =>
       class="flex items-center justify-center size-7 rounded-lg transition-all duration-150 focus-ring press-scale"
       style="color: var(--text-tertiary);"
     >
-      <UIcon name="i-lucide-languages" class="size-4" />
+      <UIcon
+        name="i-lucide-languages"
+        class="size-4"
+      />
     </button>
     <template #content>
       <div class="p-1">

@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
 
   const [user] = await db.select().from(schema.users).where(eq(schema.users.email, email))
 
-  if (!user || user.password !== password) {
+  if (!user || !(await verifyPassword(password, user.password))) {
     throw createError({ statusCode: 401, statusMessage: 'Invalid credentials' })
   }
 

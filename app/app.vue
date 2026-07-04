@@ -2,7 +2,7 @@
 const route = useRoute()
 const { t } = useI18n()
 const { items, fetchAll: fetchItems } = useItems()
-const { load: loadTheme, themeConfig } = useTheme()
+const { load: loadTheme, reapply: reapplyTheme } = useTheme()
 const { fetchAll: fetchNotifications } = useNotifications()
 const { user: authUser, logout: authLogout, fetchUser } = useAuth()
 const { isAdmin } = useRBAC()
@@ -61,13 +61,10 @@ function toggleTheme() {
 // Close mobile sidebar on route change
 watch(() => route.path, () => { sidebarMobileOpen.value = false })
 
-// Re-apply accent colors when dark/light mode changes (glow opacity differs)
+// Re-apply theme when dark/light mode changes (glow opacity + preset palette depend on it)
 watch(() => colorMode.value, () => {
-  // Small delay to let the class toggle happen first
-  nextTick(() => {
-    const { load } = useTheme()
-    load()
-  })
+  // Let the class toggle happen first, then re-apply the in-memory config
+  nextTick(() => reapplyTheme())
 })
 
 function isActive(to: string) {
@@ -102,7 +99,10 @@ const navLinks = computed(() => {
 
 <template>
   <UApp>
-    <div class="flex h-screen overflow-hidden" style="background: var(--surface-base);">
+    <div
+      class="flex h-screen overflow-hidden"
+      style="background: var(--surface-base);"
+    >
       <!-- Sidebar -->
       <aside
         class="shrink-0 flex flex-col relative h-full overflow-hidden transition-all duration-300 max-md:fixed max-md:z-50 max-md:h-full max-md:transition-transform max-md:duration-300"
@@ -114,17 +114,30 @@ const navLinks = computed(() => {
         }"
       >
         <!-- Brand -->
-        <div class="h-[56px] flex items-center gap-2.5 relative" :class="sidebarCollapsed ? 'justify-center px-2' : 'px-4'">
+        <div
+          class="h-[56px] flex items-center gap-2.5 relative"
+          :class="sidebarCollapsed ? 'justify-center px-2' : 'px-4'"
+        >
           <Transition name="sidebar-content">
-            <div v-if="!sidebarCollapsed" class="flex items-center gap-2.5 flex-1 min-w-0">
+            <div
+              v-if="!sidebarCollapsed"
+              class="flex items-center gap-2.5 flex-1 min-w-0"
+            >
               <div
                 class="size-7 rounded-lg flex items-center justify-center relative shrink-0"
                 style="background: var(--accent-muted); border: 1px solid var(--accent-glow);"
               >
-                <UIcon name="i-lucide-layers" class="size-3.5" style="color: var(--accent);" />
+                <UIcon
+                  name="i-lucide-layers"
+                  class="size-3.5"
+                  style="color: var(--accent);"
+                />
               </div>
               <div class="flex-1 flex flex-col min-w-0">
-                <span class="text-[12px] font-semibold tracking-tight" style="color: var(--text-primary); font-family: var(--font-display);">
+                <span
+                  class="text-[12px] font-semibold tracking-tight"
+                  style="color: var(--text-primary); font-family: var(--font-display);"
+                >
                   Nuxt Boilerplate
                 </span>
               </div>
@@ -138,12 +151,18 @@ const navLinks = computed(() => {
             @mouseleave="($event.currentTarget as HTMLElement).style.background = 'transparent'"
             @click="sidebarCollapsed = !sidebarCollapsed"
           >
-            <UIcon :name="sidebarCollapsed ? 'i-lucide-panel-left-open' : 'i-lucide-panel-left-close'" class="size-4" />
+            <UIcon
+              :name="sidebarCollapsed ? 'i-lucide-panel-left-open' : 'i-lucide-panel-left-close'"
+              class="size-4"
+            />
           </button>
         </div>
 
         <!-- Nav -->
-        <nav class="flex-1 pt-1 space-y-0.5 overflow-y-auto" :class="sidebarCollapsed ? 'px-1.5' : 'px-2.5'">
+        <nav
+          class="flex-1 pt-1 space-y-0.5 overflow-y-auto"
+          :class="sidebarCollapsed ? 'px-1.5' : 'px-2.5'"
+        >
           <NuxtLink
             v-for="link in navLinks"
             :key="link.to"
@@ -151,7 +170,7 @@ const navLinks = computed(() => {
             class="nav-item group flex items-center rounded-lg text-[13px] transition-all duration-150 relative focus-ring"
             :class="[
               sidebarCollapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-3 py-[7px]',
-              { 'nav-item--active': isActive(link.to) }
+              { 'nav-item--active': isActive(link.to) },
             ]"
             :style="{
               color: isActive(link.to) ? 'var(--text-primary)' : 'var(--text-tertiary)',
@@ -169,9 +188,16 @@ const navLinks = computed(() => {
                 transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
               }"
             />
-            <UIcon :name="link.icon" class="size-[15px] shrink-0 transition-colors duration-150" :style="{ color: isActive(link.to) ? 'var(--accent)' : undefined }" />
+            <UIcon
+              :name="link.icon"
+              class="size-[15px] shrink-0 transition-colors duration-150"
+              :style="{ color: isActive(link.to) ? 'var(--accent)' : undefined }"
+            />
             <template v-if="!sidebarCollapsed">
-              <span class="flex-1" style="font-family: var(--font-sans);">{{ link.label }}</span>
+              <span
+                class="flex-1"
+                style="font-family: var(--font-sans);"
+              >{{ link.label }}</span>
               <span
                 v-if="badgeFor(link.to)"
                 class="font-mono text-[10px] tabular-nums transition-colors duration-150"
@@ -194,16 +220,28 @@ const navLinks = computed(() => {
             @mouseleave="($event.currentTarget as HTMLElement).style.borderColor = 'var(--border-subtle)'"
             @click="showSearch = true"
           >
-            <UIcon name="i-lucide-search" class="size-3.5" />
+            <UIcon
+              name="i-lucide-search"
+              class="size-3.5"
+            />
             <template v-if="!sidebarCollapsed">
-              <span class="text-[12px] flex-1 text-left" style="font-family: var(--font-sans);">Search</span>
-              <kbd class="text-[9px] font-mono px-1.5 py-0.5 rounded" style="background: var(--badge-subtle-bg); color: var(--text-disabled);">⌘K</kbd>
+              <span
+                class="text-[12px] flex-1 text-left"
+                style="font-family: var(--font-sans);"
+              >Search</span>
+              <kbd
+                class="text-[9px] font-mono px-1.5 py-0.5 rounded"
+                style="background: var(--badge-subtle-bg); color: var(--text-disabled);"
+              >⌘K</kbd>
             </template>
           </button>
         </div>
 
         <!-- User -->
-        <div v-if="authUser" :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'">
+        <div
+          v-if="authUser"
+          :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'"
+        >
           <div
             class="flex items-center rounded-lg"
             :class="sidebarCollapsed ? 'justify-center px-0 py-2' : 'gap-2 px-3 py-2'"
@@ -216,9 +254,24 @@ const navLinks = computed(() => {
             </div>
             <template v-if="!sidebarCollapsed">
               <div class="flex-1 min-w-0">
-                <div class="text-[12px] font-medium truncate" style="color: var(--text-primary);">{{ authUser.name }}</div>
-                <div class="text-[10px] truncate" style="color: var(--text-disabled);">{{ authUser.email }}</div>
-                <div class="text-[9px] font-mono uppercase tracking-wider mt-0.5" style="color: var(--accent);">{{ authUser.role }}</div>
+                <div
+                  class="text-[12px] font-medium truncate"
+                  style="color: var(--text-primary);"
+                >
+                  {{ authUser.name }}
+                </div>
+                <div
+                  class="text-[10px] truncate"
+                  style="color: var(--text-disabled);"
+                >
+                  {{ authUser.email }}
+                </div>
+                <div
+                  class="text-[9px] font-mono uppercase tracking-wider mt-0.5"
+                  style="color: var(--accent);"
+                >
+                  {{ authUser.role }}
+                </div>
               </div>
               <button
                 class="size-6 flex items-center justify-center rounded-md transition-colors focus-ring press-scale"
@@ -226,7 +279,10 @@ const navLinks = computed(() => {
                 title="Sign out"
                 @click="authLogout"
               >
-                <UIcon name="i-lucide-log-out" class="size-3.5" />
+                <UIcon
+                  name="i-lucide-log-out"
+                  class="size-3.5"
+                />
               </button>
             </template>
           </div>
@@ -246,6 +302,13 @@ const navLinks = computed(() => {
           </div>
         </div>
 
+        <!-- Theme preset menu -->
+        <div :class="sidebarCollapsed ? 'px-1.5 pb-1' : 'px-2.5 pb-1'">
+          <ClientOnly>
+            <ThemeMenu :collapsed="sidebarCollapsed" />
+          </ClientOnly>
+        </div>
+
         <!-- Theme toggle -->
         <div :class="sidebarCollapsed ? 'px-1.5 pb-2.5' : 'px-2.5 pb-2.5'">
           <ClientOnly>
@@ -255,8 +318,15 @@ const navLinks = computed(() => {
               style="color: var(--text-tertiary);"
               @click="toggleTheme"
             >
-              <UIcon :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'" class="size-4" />
-              <span v-if="!sidebarCollapsed" class="text-[12px]" style="font-family: var(--font-sans);">
+              <UIcon
+                :name="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
+                class="size-4"
+              />
+              <span
+                v-if="!sidebarCollapsed"
+                class="text-[12px]"
+                style="font-family: var(--font-sans);"
+              >
                 {{ colorMode.value === 'dark' ? 'Light mode' : 'Dark mode' }}
               </span>
             </button>
@@ -274,13 +344,29 @@ const navLinks = computed(() => {
       </Transition>
 
       <!-- Main content -->
-      <main class="flex-1 min-w-0 h-full overflow-y-auto" style="background: var(--surface-base);">
+      <main
+        class="flex-1 min-w-0 h-full overflow-y-auto"
+        style="background: var(--surface-base);"
+      >
         <!-- Mobile header -->
-        <div class="md:hidden flex items-center gap-3 h-12 px-4 shrink-0" style="border-bottom: 1px solid var(--border-subtle);">
-          <button class="size-8 flex items-center justify-center rounded-lg focus-ring press-scale" @click="sidebarMobileOpen = true">
-            <UIcon name="i-lucide-menu" class="size-5" style="color: var(--text-secondary);" />
+        <div
+          class="md:hidden flex items-center gap-3 h-12 px-4 shrink-0"
+          style="border-bottom: 1px solid var(--border-subtle);"
+        >
+          <button
+            class="size-8 flex items-center justify-center rounded-lg focus-ring press-scale"
+            @click="sidebarMobileOpen = true"
+          >
+            <UIcon
+              name="i-lucide-menu"
+              class="size-5"
+              style="color: var(--text-secondary);"
+            />
           </button>
-          <span class="text-[13px] font-semibold" style="color: var(--text-primary); font-family: var(--font-display);">
+          <span
+            class="text-[13px] font-semibold"
+            style="color: var(--text-primary); font-family: var(--font-display);"
+          >
             Nuxt Boilerplate
           </span>
         </div>

@@ -35,9 +35,18 @@ toast.add({ title: 'Hello!', color: 'success' })
   <div>
     <PageHeader title="Markdown" />
     <div class="flex h-[calc(100vh-80px)]">
-      <div class="w-1/2" style="border-right: 1px solid var(--border-subtle);">
-        <div class="px-4 py-2" style="background: var(--surface-raised); border-bottom: 1px solid var(--border-subtle);">
-          <span class="text-[11px] font-mono" style="color: var(--text-tertiary);">Editor</span>
+      <div
+        class="w-1/2"
+        style="border-right: 1px solid var(--border-subtle);"
+      >
+        <div
+          class="px-4 py-2"
+          style="background: var(--surface-raised); border-bottom: 1px solid var(--border-subtle);"
+        >
+          <span
+            class="text-[11px] font-mono"
+            style="color: var(--text-tertiary);"
+          >Editor</span>
         </div>
         <textarea
           v-model="content"
@@ -46,8 +55,14 @@ toast.add({ title: 'Hello!', color: 'success' })
         />
       </div>
       <div class="w-1/2 overflow-y-auto">
-        <div class="px-4 py-2" style="background: var(--surface-raised); border-bottom: 1px solid var(--border-subtle);">
-          <span class="text-[11px] font-mono" style="color: var(--text-tertiary);">Preview</span>
+        <div
+          class="px-4 py-2"
+          style="background: var(--surface-raised); border-bottom: 1px solid var(--border-subtle);"
+        >
+          <span
+            class="text-[11px] font-mono"
+            style="color: var(--text-tertiary);"
+          >Preview</span>
         </div>
         <div class="p-6">
           <MarkdownRenderer :content="content" />

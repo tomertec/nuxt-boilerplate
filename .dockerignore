@@ -3,7 +3,23 @@ node_modules
 .output
 dist
 .git
+.github
 *.log
-bun.lockb
+
+# Secrets (never bake into an image)
+.env
+.env.*
+!.env.example
+
+# Runtime data — created fresh in the container / mounted as a volume
+data/sqlite.db
+data/sqlite.db-wal
+data/sqlite.db-shm
 data/uploads/*
+data/*.json
+
+# Tests & docs
+e2e
+test-results
+playwright-report
 docs/

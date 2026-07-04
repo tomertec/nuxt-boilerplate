@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{
+defineProps<{
   primary: string
   neutral: string
 }>()
@@ -38,11 +38,15 @@ const colorHex: Record<string, string> = {
           :key="color"
           class="color-picker__swatch"
           :class="{ 'color-picker__swatch--active': primary === color }"
-          :style="{ background: colorHex[color], '--swatch-glow': colorHex[color] + '40' }"
+          :style="{ 'background': colorHex[color], '--swatch-glow': colorHex[color] + '40' }"
           :title="color"
           @click="emit('update:primary', color)"
         >
-          <UIcon v-if="primary === color" name="i-lucide-check" class="size-3" />
+          <UIcon
+            v-if="primary === color"
+            name="i-lucide-check"
+            class="size-3"
+          />
         </button>
       </div>
     </div>
@@ -56,11 +60,15 @@ const colorHex: Record<string, string> = {
           :key="color"
           class="color-picker__swatch"
           :class="{ 'color-picker__swatch--active': neutral === color }"
-          :style="{ background: colorHex[color], '--swatch-glow': colorHex[color] + '40' }"
+          :style="{ 'background': colorHex[color], '--swatch-glow': colorHex[color] + '40' }"
           :title="color"
           @click="emit('update:neutral', color)"
         >
-          <UIcon v-if="neutral === color" name="i-lucide-check" class="size-3" />
+          <UIcon
+            v-if="neutral === color"
+            name="i-lucide-check"
+            class="size-3"
+          />
         </button>
       </div>
     </div>

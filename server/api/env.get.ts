@@ -4,7 +4,7 @@ export default defineEventHandler(() => {
     platform: process.platform,
     arch: process.arch,
     env: process.env.NODE_ENV || 'development',
-    nuxtDev: process.dev,
+    nuxtDev: import.meta.dev,
     uptime: Math.round(process.uptime()),
     memoryUsage: {
       heapUsed: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),

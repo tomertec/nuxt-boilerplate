@@ -45,15 +45,14 @@ const results = computed<SearchResult[]>(() => {
   const all = [...pages, ...itemResults]
   if (!q) return all
   return all.filter(r =>
-    r.label.toLowerCase().includes(q) || r.description?.toLowerCase().includes(q)
+    r.label.toLowerCase().includes(q) || r.description?.toLowerCase().includes(q),
   )
 })
 
 const grouped = computed(() => {
   const groups: Record<string, SearchResult[]> = {}
   for (const r of results.value) {
-    if (!groups[r.category]) groups[r.category] = []
-    groups[r.category].push(r)
+    (groups[r.category] ??= []).push(r)
   }
   return groups
 })
@@ -69,22 +68,39 @@ function select(result: SearchResult) {
   <UModal v-model:open="open">
     <template #content>
       <div style="background: var(--surface-overlay);">
-        <div class="flex items-center gap-3 px-4 py-3" style="border-bottom: 1px solid var(--border-subtle);">
-          <UIcon name="i-lucide-search" class="size-4 shrink-0" style="color: var(--text-disabled);" />
+        <div
+          class="flex items-center gap-3 px-4 py-3"
+          style="border-bottom: 1px solid var(--border-subtle);"
+        >
+          <UIcon
+            name="i-lucide-search"
+            class="size-4 shrink-0"
+            style="color: var(--text-disabled);"
+          />
           <input
             v-model="search"
             class="flex-1 bg-transparent outline-none text-[14px]"
             style="color: var(--text-primary); font-family: var(--font-sans);"
             placeholder="Search pages, items..."
             autofocus
-          />
-          <kbd class="text-[10px] font-mono px-1.5 py-0.5 rounded" style="background: var(--badge-subtle-bg); color: var(--text-disabled);">ESC</kbd>
+          >
+          <kbd
+            class="text-[10px] font-mono px-1.5 py-0.5 rounded"
+            style="background: var(--badge-subtle-bg); color: var(--text-disabled);"
+          >ESC</kbd>
         </div>
         <div class="max-h-[320px] overflow-y-auto p-2">
           <template v-if="Object.keys(grouped).length">
-            <div v-for="(groupItems, category) in grouped" :key="category" class="mb-2">
+            <div
+              v-for="(groupItems, category) in grouped"
+              :key="category"
+              class="mb-2"
+            >
               <div class="px-2 py-1">
-                <span class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-disabled);">{{ category }}</span>
+                <span
+                  class="text-[10px] font-semibold uppercase tracking-wider"
+                  style="color: var(--text-disabled);"
+                >{{ category }}</span>
               </div>
               <button
                 v-for="result in groupItems"
@@ -92,17 +108,42 @@ function select(result: SearchResult) {
                 class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors hover-bg"
                 @click="select(result)"
               >
-                <UIcon :name="result.icon" class="size-4 shrink-0" style="color: var(--text-tertiary);" />
+                <UIcon
+                  :name="result.icon"
+                  class="size-4 shrink-0"
+                  style="color: var(--text-tertiary);"
+                />
                 <div class="flex-1 min-w-0">
-                  <div class="text-[13px] font-medium truncate" style="color: var(--text-primary);">{{ result.label }}</div>
-                  <div v-if="result.description" class="text-[11px] truncate" style="color: var(--text-disabled);">{{ result.description }}</div>
+                  <div
+                    class="text-[13px] font-medium truncate"
+                    style="color: var(--text-primary);"
+                  >
+                    {{ result.label }}
+                  </div>
+                  <div
+                    v-if="result.description"
+                    class="text-[11px] truncate"
+                    style="color: var(--text-disabled);"
+                  >
+                    {{ result.description }}
+                  </div>
                 </div>
-                <UIcon name="i-lucide-arrow-right" class="size-3 shrink-0" style="color: var(--text-disabled);" />
+                <UIcon
+                  name="i-lucide-arrow-right"
+                  class="size-3 shrink-0"
+                  style="color: var(--text-disabled);"
+                />
               </button>
             </div>
           </template>
-          <div v-else class="px-3 py-8 text-center">
-            <span class="text-[12px]" style="color: var(--text-disabled);">No results found</span>
+          <div
+            v-else
+            class="px-3 py-8 text-center"
+          >
+            <span
+              class="text-[12px]"
+              style="color: var(--text-disabled);"
+            >No results found</span>
           </div>
         </div>
       </div>

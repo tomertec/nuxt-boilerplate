@@ -23,7 +23,8 @@ export default defineEventHandler(async (event) => {
 
       event.node.req.on('close', () => {
         clearInterval(interval)
-        try { controller.close() } catch {}
+        try { controller.close() }
+        catch { /* stream already closed */ }
       })
     },
   })

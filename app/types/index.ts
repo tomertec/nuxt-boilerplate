@@ -20,9 +20,29 @@ export interface TypographyConfig {
 }
 
 export interface ThemeConfig {
+  /** Named palette preset id (e.g. 'mocha'). Empty string = no preset (default look). */
+  theme: string
+  /** Accent override (Tailwind color name). Empty string = use the preset's signature accent. */
   primaryColor: string
   neutralColor: string
   typography: TypographyConfig
+}
+
+export type ThemeMode = 'dark' | 'light'
+
+export interface ThemeMeta {
+  id: string
+  name: string
+  group: 'Dark' | 'Light'
+  mode: ThemeMode
+  /** Representative color shown as the dot in pickers. */
+  swatch: string
+  /** Nearest Tailwind color name for Nuxt UI's primary. */
+  uiPrimary: string
+  /** Nearest Tailwind neutral name for Nuxt UI's neutral. */
+  uiNeutral: string
+  /** Featured marker (shows a star). */
+  featured?: boolean
 }
 
 export interface GraphNode {

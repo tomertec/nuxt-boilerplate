@@ -1,1 +1,1 @@
-export const resetTokens = new Map<string, { email: string; expiresAt: number }>()
+export const resetTokens = new Map<string, { email: string, expiresAt: number }>()

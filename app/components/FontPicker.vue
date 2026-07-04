@@ -27,11 +27,11 @@ const filteredFonts = computed(() => {
 })
 
 const popularFonts = computed(() =>
-  filteredFonts.value.filter(f => popularNames.value.includes(f.name))
+  filteredFonts.value.filter(f => popularNames.value.includes(f.name)),
 )
 
 const otherFonts = computed(() =>
-  filteredFonts.value.filter(f => !popularNames.value.includes(f.name))
+  filteredFonts.value.filter(f => !popularNames.value.includes(f.name)),
 )
 
 const categoryLabel = computed(() => {
@@ -82,7 +82,10 @@ watch(open, (isOpen) => {
       :style="modelValue ? { fontFamily: `'${modelValue}', ${category}` } : {}"
       @click="open = !open"
     >
-      <span class="flex-1 truncate" :style="{ color: modelValue ? 'var(--text-primary)' : 'var(--text-disabled)' }">
+      <span
+        class="flex-1 truncate"
+        :style="{ color: modelValue ? 'var(--text-primary)' : 'var(--text-disabled)' }"
+      >
         {{ modelValue || placeholder }}
       </span>
       <UIcon
@@ -92,7 +95,11 @@ watch(open, (isOpen) => {
         style="color: var(--text-disabled);"
         @click.stop="clear"
       />
-      <UIcon name="i-lucide-chevron-down" class="size-3.5 shrink-0" style="color: var(--text-disabled);" />
+      <UIcon
+        name="i-lucide-chevron-down"
+        class="size-3.5 shrink-0"
+        style="color: var(--text-disabled);"
+      />
     </button>
 
     <!-- Dropdown -->
@@ -103,16 +110,23 @@ watch(open, (isOpen) => {
         style="background: var(--surface-overlay); border: 1px solid var(--border-default); box-shadow: 0 8px 30px var(--card-shadow);"
       >
         <!-- Search -->
-        <div class="p-2" style="border-bottom: 1px solid var(--border-subtle);">
+        <div
+          class="p-2"
+          style="border-bottom: 1px solid var(--border-subtle);"
+        >
           <div class="relative">
-            <UIcon name="i-lucide-search" class="absolute left-3 top-1/2 -translate-y-1/2 size-3.5" style="color: var(--text-disabled);" />
+            <UIcon
+              name="i-lucide-search"
+              class="absolute left-3 top-1/2 -translate-y-1/2 size-3.5"
+              style="color: var(--text-disabled);"
+            />
             <input
               v-model="search"
               class="w-full pl-9 pr-3 py-2 text-[12px] rounded-lg outline-none"
               style="background: var(--input-bg); border: 1px solid var(--border-subtle); color: var(--text-primary); font-family: var(--font-sans);"
               placeholder="Search Google fonts..."
               @keydown.esc="open = false"
-            />
+            >
           </div>
         </div>
 
@@ -123,16 +137,25 @@ watch(open, (isOpen) => {
             style="background: var(--badge-subtle-bg); color: var(--text-tertiary);"
           >
             {{ categoryLabel }}
-            <UIcon name="i-lucide-chevron-down" class="size-2.5" />
+            <UIcon
+              name="i-lucide-chevron-down"
+              class="size-2.5"
+            />
           </span>
         </div>
 
         <!-- Font list -->
-        <div ref="listRef" class="max-h-[240px] overflow-y-auto px-1 pb-1">
+        <div
+          ref="listRef"
+          class="max-h-[240px] overflow-y-auto px-1 pb-1"
+        >
           <!-- Popular section -->
           <template v-if="popularFonts.length">
             <div class="px-2 pt-2 pb-1">
-              <span class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-disabled);">
+              <span
+                class="text-[10px] font-semibold uppercase tracking-wider"
+                style="color: var(--text-disabled);"
+              >
                 Popular
               </span>
             </div>
@@ -149,21 +172,35 @@ watch(open, (isOpen) => {
               @click="select(font)"
             >
               <div class="flex-1 min-w-0">
-                <div class="text-[13px] font-medium truncate" :style="{ fontFamily: `'${font.name}', ${font.category}` }">
+                <div
+                  class="text-[13px] font-medium truncate"
+                  :style="{ fontFamily: `'${font.name}', ${font.category}` }"
+                >
                   {{ font.name }}
                 </div>
-                <div class="text-[10px]" style="color: var(--text-disabled);">
+                <div
+                  class="text-[10px]"
+                  style="color: var(--text-disabled);"
+                >
                   {{ font.category }}{{ font.variable ? ' \u00B7 Variable' : '' }}
                 </div>
               </div>
-              <UIcon v-if="modelValue === font.name" name="i-lucide-check" class="size-3.5 shrink-0" style="color: var(--accent);" />
+              <UIcon
+                v-if="modelValue === font.name"
+                name="i-lucide-check"
+                class="size-3.5 shrink-0"
+                style="color: var(--accent);"
+              />
             </button>
           </template>
 
           <!-- Other fonts -->
           <template v-if="otherFonts.length">
             <div class="px-2 pt-2 pb-1">
-              <span class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-disabled);">
+              <span
+                class="text-[10px] font-semibold uppercase tracking-wider"
+                style="color: var(--text-disabled);"
+              >
                 All Fonts
               </span>
             </div>
@@ -180,26 +217,47 @@ watch(open, (isOpen) => {
               @click="select(font)"
             >
               <div class="flex-1 min-w-0">
-                <div class="text-[13px] font-medium truncate" :style="{ fontFamily: `'${font.name}', ${font.category}` }">
+                <div
+                  class="text-[13px] font-medium truncate"
+                  :style="{ fontFamily: `'${font.name}', ${font.category}` }"
+                >
                   {{ font.name }}
                 </div>
-                <div class="text-[10px]" style="color: var(--text-disabled);">
+                <div
+                  class="text-[10px]"
+                  style="color: var(--text-disabled);"
+                >
                   {{ font.category }}{{ font.variable ? ' \u00B7 Variable' : '' }}
                 </div>
               </div>
-              <UIcon v-if="modelValue === font.name" name="i-lucide-check" class="size-3.5 shrink-0" style="color: var(--accent);" />
+              <UIcon
+                v-if="modelValue === font.name"
+                name="i-lucide-check"
+                class="size-3.5 shrink-0"
+                style="color: var(--accent);"
+              />
             </button>
           </template>
 
           <!-- No results -->
-          <div v-if="!filteredFonts.length" class="px-3 py-4 text-center">
-            <span class="text-[12px]" style="color: var(--text-disabled);">No fonts found</span>
+          <div
+            v-if="!filteredFonts.length"
+            class="px-3 py-4 text-center"
+          >
+            <span
+              class="text-[12px]"
+              style="color: var(--text-disabled);"
+            >No fonts found</span>
           </div>
         </div>
       </div>
     </Transition>
 
     <!-- Backdrop to close -->
-    <div v-if="open" class="fixed inset-0 z-40" @click="open = false; search = ''" />
+    <div
+      v-if="open"
+      class="fixed inset-0 z-40"
+      @click="open = false; search = ''"
+    />
   </div>
 </template>

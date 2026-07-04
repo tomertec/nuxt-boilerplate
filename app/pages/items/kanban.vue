@@ -48,18 +48,38 @@ const columns = [
   <div>
     <PageHeader title="Kanban">
       <NuxtLink to="/items">
-        <UButton label="Card View" icon="i-lucide-layout-grid" size="sm" variant="ghost" />
+        <UButton
+          label="Card View"
+          icon="i-lucide-layout-grid"
+          size="sm"
+          variant="ghost"
+        />
       </NuxtLink>
       <NuxtLink to="/items/table">
-        <UButton label="Table View" icon="i-lucide-table-2" size="sm" variant="ghost" />
+        <UButton
+          label="Table View"
+          icon="i-lucide-table-2"
+          size="sm"
+          variant="ghost"
+        />
       </NuxtLink>
     </PageHeader>
 
     <div class="px-6 py-5">
-      <div v-if="loading" class="flex gap-4">
-        <div v-for="n in 2" :key="n" class="flex-1 rounded-xl p-4 bg-card animate-pulse h-64" />
+      <div
+        v-if="loading"
+        class="flex gap-4"
+      >
+        <div
+          v-for="n in 2"
+          :key="n"
+          class="flex-1 rounded-xl p-4 bg-card animate-pulse h-64"
+        />
       </div>
-      <div v-else class="flex gap-4 min-h-[400px]">
+      <div
+        v-else
+        class="flex gap-4 min-h-[400px]"
+      >
         <div
           v-for="col in columns"
           :key="col.key"
@@ -67,9 +87,18 @@ const columns = [
           style="background: var(--surface-inset);"
         >
           <div class="flex items-center gap-2 mb-3">
-            <span class="size-2 rounded-full" :style="{ background: col.color }" />
-            <span class="text-[13px] font-semibold" style="color: var(--text-primary);">{{ col.label }}</span>
-            <span class="text-[11px] font-mono" style="color: var(--text-disabled);">{{ col.items.value.length }}</span>
+            <span
+              class="size-2 rounded-full"
+              :style="{ background: col.color }"
+            />
+            <span
+              class="text-[13px] font-semibold"
+              style="color: var(--text-primary);"
+            >{{ col.label }}</span>
+            <span
+              class="text-[11px] font-mono"
+              style="color: var(--text-disabled);"
+            >{{ col.items.value.length }}</span>
           </div>
           <draggable
             v-model="col.items.value"
@@ -84,8 +113,15 @@ const columns = [
                 :to="`/items/${element.id}`"
                 class="block rounded-lg p-3 bg-card hover-card cursor-grab active:cursor-grabbing"
               >
-                <div class="text-[13px] font-medium" style="color: var(--text-primary);">{{ element.title }}</div>
-                <div v-if="element.description" class="text-[11px] mt-1 truncate" style="color: var(--text-tertiary);">
+                <div
+                  class="text-[13px] font-medium"
+                  style="color: var(--text-primary);"
+                >{{ element.title }}</div>
+                <div
+                  v-if="element.description"
+                  class="text-[11px] mt-1 truncate"
+                  style="color: var(--text-tertiary);"
+                >
                   {{ element.description }}
                 </div>
               </NuxtLink>
